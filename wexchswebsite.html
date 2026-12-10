@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>wexchs — Designer Streetwear · Collection 2026</title>
+<meta name="description" content="wexchs — avant-garde streetwear brand. Limited edition designer clothing with architectural form and visual harmony.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-family='sans-serif' font-weight='bold' fill='%23FFFFFF'>W</text></svg>">
+<link href="https://fonts.cdnfonts.com/css/blocky" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',sans-serif;color:#fff;
+  background:
+    radial-gradient(1400px 800px at 85% -10%, rgba(143,193,255,.28), transparent 60%),
+    radial-gradient(1000px 700px at -10% 40%, rgba(43,76,184,.55), transparent 60%),
+    radial-gradient(700px 500px at 50% 110%, rgba(125,211,252,.18), transparent 60%),
+    linear-gradient(160deg, #0E2058 0%, #132A6B 35%, #1E3A8A 70%, #1A3276 100%);
+  background-attachment:fixed;
+  min-height:100vh;overflow-x:hidden;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+.blocky{font-family:'Blocky',sans-serif;font-weight:400}
+img{display:block;max-width:100%}
+button{font-family:'Inter',sans-serif}
+a{color:inherit;text-decoration:none}
+*:focus-visible{outline:2px solid #8FC1FF;outline-offset:2px;border-radius:4px}
+
+.glass{
+  position:relative;
+  background:linear-gradient(150deg, rgba(255,255,255,.20), rgba(255,255,255,.06) 45%, rgba(255,255,255,.12));
+  backdrop-filter:blur(22px) saturate(170%);
+  -webkit-backdrop-filter:blur(22px) saturate(170%);
+  border:1px solid rgba(255,255,255,.38);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55), inset 0 -14px 30px rgba(11,27,68,.18), 0 24px 50px rgba(8,18,50,.35);
+}
+.glass::before{
+  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(140% 60% at 20% -10%, rgba(255,255,255,.35), transparent 55%), radial-gradient(60% 40% at 100% 110%, rgba(143,193,255,.25), transparent 60%);
+  mix-blend-mode:screen;
+}
+.refract{filter:url(#liquid-refract)}
+
+.orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle at 32% 28%, rgba(255,255,255,.5), rgba(143,193,255,.18) 45%, transparent 70%);
+  backdrop-filter:blur(6px);opacity:.5;animation:drift 14s ease-in-out infinite alternate}
+.orb.o1{width:340px;height:340px;top:12%;right:-120px}
+.orb.o2{width:220px;height:220px;bottom:8%;left:-90px;animation-delay:-6s}
+.orb.o3{width:160px;height:160px;top:60%;right:10%;animation-delay:-3s;opacity:.35}
+@keyframes drift{from{transform:translateY(-18px)}to{transform:translateY(22px)}}
+
+.container{max-width:1360px;margin:0 auto;padding:0 32px;position:relative;z-index:2}
+
+header{position:sticky;top:16px;z-index:100;padding:0 24px}
+.header-inner{
+  max-width:1360px;margin:0 auto;border-radius:100px;
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;
+  padding:10px 14px 10px 12px;
+}
+.nav-left{display:flex;gap:6px}
+.nav-btn{
+  font-family:'Inter',sans-serif;font-weight:600;letter-spacing:.02em;
+  padding:12px 26px;border:1px solid transparent;background:transparent;
+  color:rgba(255,255,255,.72);font-size:14px;cursor:pointer;border-radius:100px;
+  transition:.3s ease;
+}
+.nav-btn:hover{color:#fff;background:rgba(255,255,255,.12)}
+.nav-btn.active{
+  color:#0B1B44;background:rgba(255,255,255,.92);
+  box-shadow:inset 0 1px 0 #fff, 0 8px 22px rgba(8,18,50,.35);
+}
+.logo{
+  font-family:'Blocky',sans-serif;font-size:36px;letter-spacing:.04em;text-align:center;
+  color:#FFFFFF;
+  text-shadow:0 2px 8px rgba(8,18,50,.6), 0 0 20px rgba(143,193,255,.3);
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.3));
+  cursor:pointer;transition:transform .3s ease, text-shadow .3s ease;user-select:none;
+}
+.logo:hover{transform:scale(1.04);text-shadow:0 2px 8px rgba(8,18,50,.6), 0 0 28px rgba(143,193,255,.55)}
+.logo span{color:#BFE0FF}
+
+.header-right{display:flex;align-items:center;gap:10px;justify-self:end}
+.icon-btn{
+  width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
+  backdrop-filter:blur(10px);cursor:pointer;transition:.25s;color:#fff;position:relative;
+}
+.icon-btn:hover{background:rgba(255,255,255,.22);transform:scale(1.06)}
+.icon-btn .badge-dot{
+  position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;
+  background:linear-gradient(140deg,#BFE0FF,#7FB2FF);color:#0B1B44;
+  font-family:'Inter',sans-serif;font-weight:700;font-size:10px;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 12px rgba(127,178,255,.5), inset 0 1px 0 rgba(255,255,255,.8);
+}
+.icon-btn .badge-dot.hidden{display:none}
+.cart-btn{
+  position:relative;display:flex;align-items:center;gap:10px;
+  padding:12px 22px 12px 16px;border-radius:100px;cursor:pointer;
+  font-family:'Inter',sans-serif;font-weight:600;font-size:13px;letter-spacing:.02em;color:#fff;
+  transition:transform .3s ease;
+}
+.cart-btn:hover{transform:scale(1.05)}
+
+.burger{
+  display:none;width:42px;height:42px;border-radius:50%;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
+  backdrop-filter:blur(10px);cursor:pointer;
+  flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:.25s;
+}
+.burger:hover{background:rgba(255,255,255,.22)}
+.burger span{width:20px;height:2px;background:#fff;border-radius:2px;transition:.3s}
+.burger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.active span:nth-child(2){opacity:0}
+.burger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+.mobile-menu{
+  position:fixed;top:0;left:0;right:0;bottom:0;
+  background:rgba(8,18,50,.98);backdrop-filter:blur(30px);
+  z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;
+  opacity:0;pointer-events:none;transition:.4s;
+}
+.mobile-menu.active{opacity:1;pointer-events:auto}
+.mobile-menu .nav-btn{font-size:24px;padding:16px 40px}
+.mobile-menu .close-label{
+  position:absolute;top:24px;right:32px;
+  font-family:'Inter',sans-serif;font-weight:600;font-size:14px;
+  color:rgba(255,255,255,.7);cursor:pointer;
+}
+.mobile-menu .close-label:hover{color:#fff}
+
+.hero{position:relative;min-height:88vh;display:flex;align-items:center;overflow:hidden;padding:40px 0}
+.hero-word{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);
+  font-family:'Blocky',sans-serif;font-size:clamp(110px,22vw,300px);
+  letter-spacing:.02em;white-space:nowrap;z-index:1;user-select:none;
+  color:rgba(255,255,255,.10);text-shadow:0 30px 80px rgba(8,18,50,.35);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;width:100%;padding:80px 0 60px;position:relative;z-index:2}
+.hero-copy h1{font-family:'Blocky',sans-serif;font-weight:400;font-size:clamp(40px,5vw,68px);line-height:1.08;letter-spacing:.01em}
+.hero-copy h1 em{font-style:normal;color:#8FC1FF}
+.hero-copy p{color:rgba(255,255,255,.72);font-size:17px;max-width:460px;margin:22px 0 34px}
+.pill-cta{
+  display:inline-flex;align-items:center;gap:14px;
+  font-family:'Inter',sans-serif;font-weight:600;font-size:15px;letter-spacing:.02em;color:#0B1B44;
+  background:linear-gradient(150deg, rgba(255,255,255,.95), rgba(210,230,255,.85));
+  border:1px solid #fff;border-radius:100px;padding:18px 38px;cursor:pointer;
+  box-shadow:inset 0 1px 0 #fff, 0 16px 38px rgba(143,193,255,.35);transition:.3s ease;
+}
+.pill-cta:hover{transform:translateY(-3px);box-shadow:0 22px 48px rgba(143,193,255,.45)}
+.pill-cta .dot{width:10px;height:10px;border-radius:50%;background:#1E3A8A}
+
+.hero-stage{position:relative;display:flex;justify-content:center}
+.hero-card{width:min(460px,80vw);aspect-ratio:3/3.6;border-radius:32px;overflow:hidden;padding:14px}
+.hero-card .inner{width:100%;height:100%;border-radius:22px;overflow:hidden;position:relative;background:linear-gradient(160deg,#EAF1FB,#D4E2F6)}
+.hero-card img{width:100%;height:100%;object-fit:cover;display:block}
+
+.chip{
+  position:absolute;border-radius:100px;padding:12px 20px;
+  font-family:'Inter',sans-serif;font-weight:600;font-size:12px;letter-spacing:.02em;color:#FFFFFF;
+  animation:bob 5s ease-in-out infinite;
+}
+.chip.c1{top:8%;left:-8%}
+.chip.c2{bottom:14%;right:-6%;animation-delay:-2.5s}
+.chip small{display:block;font-family:'Inter';font-weight:500;font-size:11px;color:rgba(255,255,255,.75);letter-spacing:0;margin-top:2px}
+@keyframes bob{50%{transform:translateY(-12px)}}
+
+.tab-content{display:none}
+.tab-content.active{display:block;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:90px 0 34px;flex-wrap:wrap;gap:16px}
+.section-title{font-family:'Blocky',sans-serif;font-weight:400;font-size:clamp(30px,3.6vw,44px);letter-spacing:.02em}
+.section-sub{color:rgba(255,255,255,.6);font-size:14px}
+
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:40px}
+.filter-btn{
+  font-family:'Inter',sans-serif;font-weight:600;font-size:13px;letter-spacing:.02em;
+  padding:12px 24px;border-radius:100px;cursor:pointer;color:#fff;
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.25);
+  backdrop-filter:blur(14px) saturate(160%);transition:.3s;
+}
+.filter-btn:hover{background:rgba(255,255,255,.2)}
+.filter-btn.active{background:rgba(255,255,255,.92);color:#0B1B44;border-color:#fff;box-shadow:0 10px 26px rgba(8,18,50,.3)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:28px;margin-bottom:90px}
+.card{
+  border-radius:24px;overflow:hidden;padding:12px 12px 18px;
+  transition:transform .35s ease, box-shadow .35s ease, opacity .5s ease;
+  opacity:0;transform:translateY(30px);
+}
+.card.visible{opacity:1;transform:translateY(0)}
+.card:hover{transform:translateY(-8px);box-shadow:0 34px 60px rgba(8,18,50,.45), inset 0 1px 0 rgba(255,255,255,.6)}
+.card-photo{
+  position:relative;border-radius:16px;overflow:hidden;height:340px;
+  background:linear-gradient(160deg,#EDF3FC,#D9E5F7);border:1px solid rgba(255,255,255,.6);
+}
+.card-photo img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.card:hover .card-photo img{transform:scale(1.06)}
+.badge{
+  position:absolute;top:14px;left:14px;padding:8px 16px;border-radius:100px;
+  font-family:'Inter',sans-serif;font-weight:700;font-size:11px;letter-spacing:.06em;color:#0B1B44;
+  background:rgba(255,255,255,.75);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #fff;
+}
+.badge.new{background:linear-gradient(140deg,#E4D8FF,#BFE0FF)}
+.stock-badge{
+  position:absolute;top:14px;right:14px;padding:6px 12px;border-radius:100px;
+  font-family:'Inter',sans-serif;font-weight:600;font-size:10px;letter-spacing:.04em;
+  backdrop-filter:blur(10px);
+}
+.stock-badge.in-stock{background:rgba(72,187,120,.85);color:#fff;border:1px solid rgba(72,187,120,.9)}
+.stock-badge.low-stock{background:rgba(237,137,54,.85);color:#fff;border:1px solid rgba(237,137,54,.9)}
+.stock-badge.sold-out{background:rgba(245,101,101,.85);color:#fff;border:1px solid rgba(245,101,101,.9)}
+
+.card-body{padding:18px 8px 0}
+.card-name{font-weight:600;font-size:16px}
+.card-cat{font-size:12px;color:rgba(255,255,255,.6);margin-top:2px;text-transform:uppercase;letter-spacing:.08em}
+.card-price{font-family:'Inter',sans-serif;font-weight:800;font-size:22px;margin:12px 0 14px;color:#FFFFFF;letter-spacing:-.02em}
+.sizes{display:flex;gap:8px;margin-bottom:16px;align-items:center;flex-wrap:wrap}
+.size{
+  width:38px;height:38px;border-radius:12px;cursor:pointer;font-size:12px;font-weight:600;
+  color:#fff;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.28);
+  backdrop-filter:blur(8px);transition:.2s;font-family:'Inter',sans-serif;
+}
+.size:hover{background:rgba(255,255,255,.22)}
+.size.sel{background:#fff;color:#0B1B44;border-color:#fff;box-shadow:0 6px 16px rgba(143,193,255,.4)}
+.size-guide-link{font-size:12px;color:rgba(255,255,255,.6);text-decoration:underline;cursor:pointer;margin-left:8px;transition:.2s}
+.size-guide-link:hover{color:#fff}
+
+.card-actions{display:flex;gap:10px}
+.view{
+  flex:1;padding:14px 20px;border-radius:100px;cursor:pointer;border:1px solid rgba(255,255,255,.5);
+  font-family:'Inter',sans-serif;font-weight:600;font-size:14px;letter-spacing:.02em;color:#fff;
+  background:linear-gradient(150deg, rgba(255,255,255,.22), rgba(255,255,255,.08));
+  backdrop-filter:blur(14px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.5);transition:.25s;min-width:0;
+}
+.view:hover{background:rgba(255,255,255,.9);color:#0B1B44}
+.fav{
+  width:48px;height:48px;flex-shrink:0;border-radius:50%;cursor:pointer;
+  border:1px solid rgba(255,255,255,.5);
+  background:linear-gradient(150deg, rgba(255,255,255,.22), rgba(255,255,255,.08));
+  backdrop-filter:blur(14px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
+  display:flex;align-items:center;justify-content:center;color:#fff;transition:.25s;
+}
+.fav:hover{background:rgba(255,255,255,.9);color:#0B1B44;transform:scale(1.08)}
+.fav.active{background:linear-gradient(140deg,#FF6B8A,#FF4D6D);border-color:#FF6B8A;color:#fff;box-shadow:0 6px 18px rgba(255,77,109,.4)}
+.fav svg{width:20px;height:20px}
+
+.back-btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'Inter',sans-serif;font-weight:600;font-size:14px;
+  color:rgba(255,255,255,.8);background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.25);
+  padding:12px 24px;border-radius:100px;cursor:pointer;
+  backdrop-filter:blur(10px);transition:.3s;margin-bottom:32px;
+}
+.back-btn:hover{background:rgba(255,255,255,.2);color:#fff}
+.back-btn svg{transition:transform .3s}
+.back-btn:hover svg{transform:translateX(-4px)}
+
+.product-page{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start;margin-bottom:90px;animation:fade .45s ease}
+.product-gallery{position:relative;border-radius:32px;overflow:hidden;padding:16px;aspect-ratio:1/1.05}
+.product-gallery .inner{width:100%;height:100%;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#EDF3FC,#D9E5F7);border:1px solid rgba(255,255,255,.6)}
+.product-gallery img{width:100%;height:100%;object-fit:cover}
+.product-gallery .badge{top:28px;left:28px;padding:10px 20px;font-size:12px}
+.product-details{padding:12px 0}
+.product-details .breadcrumb{font-size:13px;color:rgba(255,255,255,.55);margin-bottom:16px;text-transform:uppercase;letter-spacing:.08em}
+.product-details .breadcrumb span{color:rgba(255,255,255,.85)}
+.product-details h1{font-family:'Blocky',sans-serif;font-size:clamp(32px,4vw,52px);font-weight:400;line-height:1.1;letter-spacing:-.02em;margin-bottom:16px}
+.product-details .tag-row{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+.tag{font-family:'Inter',sans-serif;font-weight:600;font-size:11px;padding:6px 14px;border-radius:100px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);letter-spacing:.06em;text-transform:uppercase}
+.product-details .price{font-family:'Inter',sans-serif;font-weight:800;font-size:clamp(36px,4vw,48px);margin-bottom:28px;letter-spacing:-.02em}
+.product-details .desc{color:rgba(255,255,255,.75);font-size:15px;line-height:1.7;margin-bottom:32px;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.15)}
+.product-details .specs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:32px}
+.spec{padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px)}
+.spec .label{font-size:11px;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.spec .value{font-weight:600;font-size:14px}
+.product-details .sizes-label{font-size:13px;font-weight:600;margin-bottom:12px;text-transform:uppercase;letter-spacing:.06em}
+.product-details .sizes{margin-bottom:28px}
+.product-details .size{width:48px;height:48px;font-size:13px}
+.product-add{width:100%;padding:18px;border-radius:100px;cursor:pointer;border:1px solid rgba(255,255,255,.5);font-family:'Inter',sans-serif;font-weight:600;font-size:15px;letter-spacing:.02em;color:#fff;background:linear-gradient(150deg, rgba(255,255,255,.25), rgba(255,255,255,.1));backdrop-filter:blur(14px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.5);transition:.25s}
+.product-add:hover{background:rgba(255,255,255,.9);color:#0B1B44}
+.product-add.ok{background:linear-gradient(140deg,#BFE0FF,#8FC1FF);color:#0B1B44;border-color:#fff}
+
+.share-section{margin-top:24px;padding-top:24px;border-top:1px solid rgba(255,255,255,.15)}
+.share-label{font-size:13px;font-weight:600;margin-bottom:12px;text-transform:uppercase;letter-spacing:.06em}
+.share-buttons{display:flex;gap:12px}
+.share-btn{
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.25s;color:#fff;
+}
+.share-btn:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
+.share-btn svg{width:20px;height:20px}
+
+.checkout-page{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;margin-bottom:90px;animation:fade .45s ease}
+.checkout-form{padding:32px;border-radius:32px}
+.checkout-form h2{font-family:'Blocky',sans-serif;font-size:28px;margin-bottom:28px;letter-spacing:-.01em}
+.form-section{margin-bottom:28px}
+.form-section-title{font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.7);margin-bottom:16px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group.full{grid-column:1/-1}
+.form-group label{font-size:13px;font-weight:500;color:rgba(255,255,255,.8)}
+.form-group input,.form-group select,.form-group textarea{padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);backdrop-filter:blur(10px);color:#fff;font-family:'Inter',sans-serif;font-size:14px;transition:.25s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.12)}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(255,255,255,.4)}
+.form-group textarea{resize:vertical;min-height:80px}
+.form-group select{cursor:pointer}
+.form-group select option{background:#1E3A8A;color:#fff}
+.form-error{font-size:12px;color:#FF6B6B;margin-top:4px;display:none}
+.form-group.error input,.form-group.error select{border-color:#FF6B6B}
+.form-group.error .form-error{display:block}
+
+.radio-group{display:flex;flex-direction:column;gap:10px}
+.radio-option{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);cursor:pointer;transition:.25s}
+.radio-option:hover{background:rgba(255,255,255,.12)}
+.radio-option.selected{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.15)}
+.radio-option input[type="radio"]{width:18px;height:18px;cursor:pointer;accent-color:#8FC1FF}
+.radio-option label{cursor:pointer;flex:1;font-size:14px}
+
+.checkbox-group{display:flex;align-items:flex-start;gap:10px;margin-top:20px}
+.checkbox-group input[type="checkbox"]{width:18px;height:18px;margin-top:2px;cursor:pointer;accent-color:#8FC1FF}
+.checkbox-group label{font-size:13px;color:rgba(255,255,255,.7);cursor:pointer;line-height:1.5}
+
+.promo-row{display:flex;gap:10px;margin-top:16px}
+.promo-row input{flex:1}
+.promo-row input:disabled{opacity:.6;cursor:not-allowed}
+.promo-row button{padding:14px 24px;border-radius:12px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;font-weight:600;font-size:13px;cursor:pointer;transition:.25s}
+.promo-row button:hover{background:rgba(255,255,255,.25)}
+.promo-applied{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:rgba(143,193,255,.15);border:1px solid rgba(143,193,255,.4);margin-top:12px;font-size:13px;color:#BFE0FF}
+.promo-applied button{background:none;border:none;color:#BFE0FF;cursor:pointer;font-size:12px;text-decoration:underline;padding:0}
+.promo-applied button:hover{color:#fff}
+
+.checkout-submit{width:100%;padding:18px;border-radius:100px;cursor:pointer;border:1px solid #fff;font-family:'Inter',sans-serif;font-weight:600;font-size:15px;letter-spacing:.02em;color:#0B1B44;background:linear-gradient(150deg,#fff,#CFE6FF);box-shadow:inset 0 1px 0 #fff, 0 16px 36px rgba(143,193,255,.35);transition:.3s;margin-top:24px}
+.checkout-submit:hover{transform:translateY(-2px);box-shadow:0 22px 48px rgba(143,193,255,.5)}
+.checkout-submit:disabled{opacity:.6;cursor:not-allowed;transform:none}
+
+.order-summary{padding:28px;border-radius:32px;position:sticky;top:110px;height:fit-content}
+.order-summary h3{font-family:'Blocky',sans-serif;font-size:20px;margin-bottom:20px}
+.summary-items{display:flex;flex-direction:column;gap:14px;margin-bottom:20px;max-height:300px;overflow-y:auto}
+.summary-item{display:flex;gap:12px;align-items:center}
+.summary-item-img{width:60px;height:60px;border-radius:10px;overflow:hidden;flex-shrink:0;background:linear-gradient(160deg,#EDF3FC,#D9E5F7);border:1px solid rgba(255,255,255,.5)}
+.summary-item-img img{width:100%;height:100%;object-fit:cover}
+.summary-item-info{flex:1;min-width:0}
+.summary-item-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.summary-item-meta{font-size:11px;color:rgba(255,255,255,.6)}
+.summary-item-price{font-weight:700;font-size:14px;white-space:nowrap}
+.summary-divider{height:1px;background:rgba(255,255,255,.2);margin:16px 0}
+.summary-row{display:flex;justify-content:space-between;font-size:14px;color:rgba(255,255,255,.7);margin-bottom:10px}
+.summary-row.total{font-family:'Inter',sans-serif;font-weight:800;font-size:20px;color:#fff;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.25)}
+
+.order-success{text-align:center;padding:80px 40px;border-radius:32px;margin-bottom:90px;animation:fade .45s ease}
+.order-success .icon{width:100px;height:100px;margin:0 auto 28px;border-radius:50%;background:linear-gradient(140deg,#BFE0FF,#8FC1FF);display:flex;align-items:center;justify-content:center;font-size:48px;box-shadow:0 20px 50px rgba(143,193,255,.4)}
+.order-success h2{font-family:'Inter',sans-serif;font-weight:800;font-size:clamp(28px,4vw,40px);margin-bottom:16px;letter-spacing:-.02em;line-height:1.15}
+.order-success .order-number{font-size:14px;color:rgba(255,255,255,.7);margin-bottom:32px}
+.order-success .order-number span{font-weight:700;color:#fff}
+.order-success .details{max-width:500px;margin:0 auto 32px;padding:24px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);text-align:left}
+.order-success .details .row{display:flex;justify-content:space-between;margin-bottom:10px;font-size:14px}
+.order-success .details .row:last-child{margin-bottom:0}
+.order-success .details .label{color:rgba(255,255,255,.6)}
+.order-success .details .value{font-weight:600}
+
+.cart-wrap{display:grid;grid-template-columns:1fr 380px;gap:32px;align-items:start;margin-bottom:90px}
+.cart-list{display:flex;flex-direction:column;gap:18px}
+.ci{display:flex;gap:20px;padding:16px;border-radius:24px;transition:opacity .3s, transform .3s}
+.ci.removing{opacity:0;transform:translateX(-20px)}
+.ci-img{width:110px;height:110px;border-radius:14px;overflow:hidden;flex-shrink:0;background:linear-gradient(160deg,#EDF3FC,#D9E5F7);border:1px solid rgba(255,255,255,.5)}
+.ci-img img{width:100%;height:100%;object-fit:cover}
+.ci-info{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.ci-name{font-weight:600;font-size:16px}
+.ci-meta{font-size:13px;color:rgba(255,255,255,.6)}
+.ci-actions{display:flex;align-items:center;gap:14px}
+.qty{display:flex;align-items:center;gap:14px;padding:8px 14px;border-radius:100px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3)}
+.qty button{width:26px;height:26px;border-radius:50%;border:none;cursor:pointer;font-size:15px;font-weight:700;background:rgba(255,255,255,.85);color:#0B1B44;transition:.2s;font-family:'Inter',sans-serif}
+.qty button:hover{background:#fff;transform:scale(1.1)}
+.qty span{font-weight:600;min-width:20px;text-align:center}
+.rm{background:none;border:none;cursor:pointer;color:rgba(255,255,255,.55);font-size:13px;text-decoration:underline;transition:.2s;font-family:'Inter',sans-serif}
+.rm:hover{color:#FFD1D1}
+.ci-price{font-family:'Inter',sans-serif;font-weight:800;font-size:20px;color:#FFFFFF;align-self:center;letter-spacing:-.02em}
+.summary{border-radius:24px;padding:28px;position:sticky;top:110px}
+.summary h3{font-family:'Blocky',sans-serif;font-weight:400;font-size:20px;margin-bottom:20px}
+.row{display:flex;justify-content:space-between;font-size:14px;color:rgba(255,255,255,.7);margin-bottom:12px}
+.row.total{font-family:'Inter',sans-serif;font-weight:800;font-size:22px;color:#fff;border-top:1px solid rgba(255,255,255,.25);padding-top:16px;margin-top:16px;letter-spacing:-.02em}
+.checkout-btn{width:100%;margin-top:22px;padding:17px;border-radius:100px;cursor:pointer;border:1px solid #fff;font-family:'Inter',sans-serif;font-weight:600;font-size:15px;letter-spacing:.02em;color:#0B1B44;background:linear-gradient(150deg,#fff,#CFE6FF);box-shadow:inset 0 1px 0 #fff, 0 16px 36px rgba(143,193,255,.35);transition:.3s}
+.checkout-btn:hover{transform:translateY(-2px);box-shadow:0 22px 48px rgba(143,193,255,.5)}
+.empty{border-radius:32px;padding:80px 40px;text-align:center;margin-bottom:90px}
+.empty .ic{font-size:56px;margin-bottom:18px}
+.empty h3{font-family:'Blocky',sans-serif;font-weight:400;font-size:24px;margin-bottom:10px}
+.empty p{color:rgba(255,255,255,.6);margin-bottom:28px}
+
+/* Toast с иконкой и кнопкой закрытия */
+#toast{
+  position:fixed;bottom:100px;left:50%;transform:translate(-50%,80px);
+  z-index:200;padding:14px 20px 14px 24px;border-radius:100px;
+  font-family:'Inter',sans-serif;font-weight:600;font-size:13px;color:#0B1B44;
+  background:rgba(255,255,255,.95);
+  box-shadow:0 18px 40px rgba(8,18,50,.4);
+  transition:.4s;opacity:0;pointer-events:none;
+  display:flex;align-items:center;gap:12px;
+  backdrop-filter:blur(20px);
+}
+#toast.show{transform:translate(-50%,0);opacity:1}
+#toast .toast-icon{font-size:16px}
+#toast .toast-close{
+  background:none;border:none;cursor:pointer;color:rgba(11,27,68,.5);
+  font-size:18px;padding:0 4px;line-height:1;
+}
+#toast .toast-close:hover{color:#0B1B44}
+
+.modal-overlay{position:fixed;inset:0;z-index:1000;background:rgba(8,18,50,.85);backdrop-filter:blur(20px);display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.active{display:flex}
+.modal{max-width:720px;width:100%;max-height:85vh;overflow-y:auto;background:linear-gradient(150deg, rgba(255,255,255,.15), rgba(255,255,255,.05));backdrop-filter:blur(30px) saturate(180%);border:1px solid rgba(255,255,255,.4);border-radius:32px;padding:40px;position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.6), 0 40px 80px rgba(8,18,50,.5);animation:slideUp .4s ease}
+@keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-close{position:absolute;top:20px;right:20px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;transition:.25s}
+.modal-close:hover{background:rgba(255,255,255,.3);transform:rotate(90deg)}
+.modal h3{font-family:'Blocky',sans-serif;font-size:24px;margin-bottom:20px}
+.modal .legal-content{font-size:14px;line-height:1.7;color:rgba(255,255,255,.8)}
+.modal .legal-content h4{font-family:'Inter',sans-serif;font-weight:700;font-size:16px;margin:20px 0 10px;color:#fff}
+.modal .legal-content h4:first-child{margin-top:0}
+.modal .legal-content p{margin-bottom:12px}
+.modal .legal-content ul{margin:10px 0 14px 20px}
+.modal .legal-content li{margin-bottom:6px}
+.modal .legal-content a{color:#8FC1FF;text-decoration:underline}
+.modal .legal-content .updated{font-size:12px;color:rgba(255,255,255,.5);margin-bottom:20px;font-style:italic}
+
+.search-input-wrap{display:flex;align-items:center;gap:12px;padding:16px 20px;border-radius:100px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);margin-bottom:24px}
+.search-input-wrap svg{flex-shrink:0;color:rgba(255,255,255,.6)}
+.search-input-wrap input{flex:1;background:none;border:none;outline:none;color:#fff;font-family:'Inter',sans-serif;font-size:16px}
+.search-input-wrap input::placeholder{color:rgba(255,255,255,.5)}
+.search-results{display:flex;flex-direction:column;gap:12px}
+.search-result-item{display:flex;gap:16px;align-items:center;padding:16px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);cursor:pointer;transition:.25s}
+.search-result-item:hover{background:rgba(255,255,255,.15);transform:translateX(4px)}
+.search-result-img{width:70px;height:70px;border-radius:14px;overflow:hidden;flex-shrink:0;background:linear-gradient(160deg,#EDF3FC,#D9E5F7);border:1px solid rgba(255,255,255,.5)}
+.search-result-img img{width:100%;height:100%;object-fit:cover}
+.search-result-info{flex:1;min-width:0}
+.search-result-name{font-weight:600;font-size:15px;margin-bottom:4px}
+.search-result-cat{font-size:12px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.06em}
+.search-result-price{font-family:'Inter',sans-serif;font-weight:800;font-size:16px;color:#fff}
+.search-empty{text-align:center;padding:40px 20px;color:rgba(255,255,255,.6)}
+.search-empty .ic{font-size:48px;margin-bottom:16px;opacity:.5}
+
+.size-table{width:100%;border-collapse:collapse;margin-bottom:20px}
+.size-table th,.size-table td{padding:12px 16px;text-align:left;border-bottom:1px solid rgba(255,255,255,.2);font-size:14px}
+.size-table th{font-weight:600;color:rgba(255,255,255,.7);text-transform:uppercase;font-size:12px;letter-spacing:.06em}
+.size-table td{font-weight:500}
+.size-guide-note{font-size:13px;color:rgba(255,255,255,.6);line-height:1.6}
+
+.faq-item{border:1px solid rgba(255,255,255,.2);border-radius:16px;margin-bottom:12px;overflow:hidden;background:rgba(255,255,255,.05);backdrop-filter:blur(10px)}
+.faq-question{padding:20px 24px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:15px;transition:.25s}
+.faq-question:hover{background:rgba(255,255,255,.08)}
+.faq-question .arrow{transition:transform .3s;font-size:20px}
+.faq-item.active .faq-question .arrow{transform:rotate(180deg)}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 24px}
+.faq-item.active .faq-answer{max-height:500px;padding:0 24px 20px}
+.faq-answer p{color:rgba(255,255,255,.75);line-height:1.7;font-size:14px}
+
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-bottom:60px}
+.contact-info{padding:32px;border-radius:32px}
+.contact-info h3{font-family:'Blocky',sans-serif;font-size:24px;margin-bottom:20px}
+.contact-info .info-item{margin-bottom:20px}
+.contact-info .info-item .label{font-size:12px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.contact-info .info-item .value{font-size:16px;font-weight:500}
+.contact-info .info-item a{color:#8FC1FF;text-decoration:underline}
+.contact-success{
+  text-align:center;padding:40px;border-radius:24px;
+  background:rgba(143,193,255,.15);border:1px solid rgba(143,193,255,.4);
+  margin-top:20px;
+}
+.contact-success .ic{font-size:48px;margin-bottom:12px}
+.contact-success h4{font-family:'Blocky',sans-serif;font-size:20px;margin-bottom:8px}
+.contact-success p{color:rgba(255,255,255,.75);font-size:14px}
+
+.lookbook-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-bottom:90px}
+.lookbook-item{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:3/4;background:linear-gradient(160deg,#EDF3FC,#D9E5F7);cursor:pointer;transition:.35s}
+.lookbook-item:hover{transform:translateY(-8px);box-shadow:0 34px 60px rgba(8,18,50,.45)}
+.lookbook-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.lookbook-item:hover img{transform:scale(1.08)}
+.lookbook-overlay{position:absolute;bottom:0;left:0;right:0;padding:24px;background:linear-gradient(to top, rgba(8,18,50,.9), transparent)}
+.lookbook-overlay h4{font-family:'Blocky',sans-serif;font-size:18px;margin-bottom:4px}
+.lookbook-overlay p{font-size:13px;color:rgba(255,255,255,.7)}
+
+.not-found{text-align:center;padding:120px 40px;border-radius:32px;margin-bottom:90px;animation:fade .45s ease}
+.not-found .code{font-family:'Blocky',sans-serif;font-size:clamp(120px,20vw,200px);color:rgba(255,255,255,.15);margin-bottom:24px;line-height:1}
+.not-found h2{font-family:'Blocky',sans-serif;font-size:clamp(28px,4vw,40px);margin-bottom:16px}
+.not-found p{color:rgba(255,255,255,.7);margin-bottom:32px;max-width:500px;margin-inline:auto}
+
+/* Секции с визуальным разделением */
+.content-section{
+  padding:48px;
+  border-radius:32px;
+  margin-bottom:40px;
+  position:relative;
+}
+.content-section::after{
+  content:'';
+  position:absolute;
+  bottom:-20px;
+  left:50%;
+  transform:translateX(-50%);
+  width:60px;
+  height:2px;
+  background:linear-gradient(90deg, transparent, rgba(143,193,255,.5), transparent);
+}
+.content-section:last-child::after{display:none}
+.content-section h3{font-family:'Blocky',sans-serif;font-size:24px;margin-bottom:20px}
+.content-section p{color:rgba(255,255,255,.8);line-height:1.8;margin-bottom:16px}
+.content-section ul, .content-section ol{margin:20px 0;padding-left:24px;color:rgba(255,255,255,.8);line-height:2}
+.content-section li{margin-bottom:8px}
+
+.values-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;margin:60px 0}
+.value-card{
+  padding:32px;
+  border-radius:24px;
+  text-align:center;
+  background:linear-gradient(150deg, rgba(255,255,255,.12), rgba(255,255,255,.04));
+  border:1px solid rgba(255,255,255,.25);
+  backdrop-filter:blur(10px);
+  transition:.3s;
+}
+.value-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.4);background:linear-gradient(150deg, rgba(255,255,255,.18), rgba(255,255,255,.08))}
+.value-card .icon{font-size:48px;margin-bottom:16px}
+.value-card h4{font-family:'Blocky',sans-serif;font-size:18px;margin-bottom:12px}
+.value-card p{font-size:14px;color:rgba(255,255,255,.7);line-height:1.6}
+
+.cookie-banner{
+  position:fixed;bottom:24px;left:24px;right:24px;max-width:600px;margin:0 auto;
+  padding:24px;border-radius:24px;z-index:150;display:none;animation:slideUp .4s ease;
+}
+.cookie-banner.show{display:block}
+.cookie-banner h4{font-family:'Blocky',sans-serif;font-size:18px;margin-bottom:12px}
+.cookie-banner p{font-size:13px;color:rgba(255,255,255,.8);margin-bottom:16px;line-height:1.6}
+.cookie-banner .actions{display:flex;gap:12px;flex-wrap:wrap}
+.cookie-banner button{padding:12px 24px;border-radius:100px;font-weight:600;font-size:13px;cursor:pointer;transition:.25s}
+.cookie-banner .accept{background:rgba(255,255,255,.9);color:#0B1B44;border:none}
+.cookie-banner .accept:hover{background:#fff;transform:translateY(-2px)}
+.cookie-banner .decline{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3)}
+.cookie-banner .decline:hover{background:rgba(255,255,255,.1)}
+
+.scroll-top{
+  position:fixed;bottom:32px;right:32px;width:50px;height:50px;border-radius:50%;
+  background:rgba(255,255,255,.15);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.3);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;
+  opacity:0;pointer-events:none;transition:.4s;z-index:99;
+}
+.scroll-top.visible{opacity:1;pointer-events:auto}
+.scroll-top:hover{background:rgba(255,255,255,.25);transform:translateY(-4px)}
+
+footer{margin-top:120px;padding:60px 0 30px;border-top:1px solid rgba(255,255,255,.15)}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand .logo{text-align:left;font-size:28px;margin-bottom:16px;display:inline-block}
+.footer-brand p{font-size:14px;color:rgba(255,255,255,.6);line-height:1.6;max-width:300px}
+.footer-col h4{font-family:'Blocky',sans-serif;font-size:14px;margin-bottom:16px;letter-spacing:.04em}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:10px}
+.footer-col a{font-size:14px;color:rgba(255,255,255,.6);transition:.25s;cursor:pointer}
+.footer-col a:hover{color:#fff}
+.footer-contact{font-size:14px;color:rgba(255,255,255,.6);line-height:1.8}
+.footer-contact strong{color:#fff;display:block;margin-bottom:4px}
+.footer-social{display:flex;gap:12px;margin-top:16px}
+.footer-social a{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;transition:.25s}
+.footer-social a:hover{background:rgba(255,255,255,.18);transform:translateY(-3px);border-color:rgba(255,255,255,.4)}
+.footer-social a svg{width:24px;height:24px;stroke:#FFFFFF;stroke-width:1.8;fill:none}
+.footer-bottom{padding-top:30px;border-top:1px solid rgba(255,255,255,.15);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.footer-bottom p{font-size:13px;color:rgba(255,255,255,.5)}
+.footer-bottom-links{display:flex;gap:20px}
+.footer-bottom-links a{font-size:13px;color:rgba(255,255,255,.5);transition:.25s;cursor:pointer}
+.footer-bottom-links a:hover{color:#fff}
+
+@media(max-width:960px){
+  .hero-grid{grid-template-columns:1fr;text-align:center;padding-top:100px}
+  .hero-copy p{margin-inline:auto}
+  .cart-wrap{grid-template-columns:1fr}
+  .product-page{grid-template-columns:1fr;gap:32px}
+  .checkout-page{grid-template-columns:1fr;gap:32px}
+  .order-summary{position:static}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .logo{position:static;transform:none}
+  .header-inner{flex-wrap:wrap;justify-content:center;border-radius:28px}
+  .nav-left{display:none}
+  .burger{display:flex}
+  .contact-grid{grid-template-columns:1fr}
+  .content-section{padding:32px 24px}
+}
+@media(max-width:640px){
+  .nav-btn{padding:10px 18px;font-size:12px}
+  .chip.c1{left:0}.chip.c2{right:0}
+  .logo{font-size:28px}
+  .form-row{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .modal{padding:24px}
+  .values-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="liquid-refract" x="-20%" y="-20%" width="140%" height="140%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="noise"/>
+    <feGaussianBlur in="noise" stdDeviation="2" result="soft"/>
+    <feDisplacementMap in="SourceGraphic" in2="soft" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<div class="orb o1"></div>
+<div class="orb o2"></div>
+<div class="orb o3"></div>
+
+<header>
+  <div class="header-inner glass">
+    <nav class="nav-left">
+      <button class="nav-btn active" data-tab="home">TOP</button>
+      <button class="nav-btn" data-tab="catalog">CATALOG</button>
+    </nav>
+    <div class="logo blocky" onclick="switchTab('home')" title="Home">wex<span>chs</span></div>
+    <div class="header-right">
+      <button class="icon-btn" aria-label="Search" onclick="openSearch()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <button class="icon-btn" aria-label="Wishlist" onclick="switchTab('wishlist')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span class="badge-dot hidden" id="wishlistBadge">0</span>
+      </button>
+      <div class="cart-btn glass" onclick="switchTab('cart')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        CART
+        <span class="badge-dot hidden" id="cartBadge">0</span>
+      </div>
+      <button class="burger" id="burgerBtn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <div class="close-label" onclick="closeMobileMenu()">Close ✕</div>
+  <button class="nav-btn" onclick="switchTab('home');closeMobileMenu()">TOP</button>
+  <button class="nav-btn" onclick="switchTab('catalog');closeMobileMenu()">CATALOG</button>
+  <button class="nav-btn" onclick="switchTab('about');closeMobileMenu()">ABOUT</button>
+  <button class="nav-btn" onclick="switchTab('lookbook');closeMobileMenu()">LOOKBOOK</button>
+  <button class="nav-btn" onclick="switchTab('contact');closeMobileMenu()">CONTACT</button>
+  <button class="nav-btn" onclick="switchTab('faq');closeMobileMenu()">FAQ</button>
+  <button class="nav-btn" onclick="switchTab('shipping');closeMobileMenu()">SHIPPING</button>
+  <button class="nav-btn" onclick="switchTab('wishlist');closeMobileMenu()">WISHLIST</button>
+  <button class="nav-btn" onclick="switchTab('cart');closeMobileMenu()">CART</button>
+</div>
+
+<div class="tab-content active" id="homeTab">
+  <section class="hero">
+    <div class="hero-word">WEXCHS</div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <h1>Wear the <em>future</em>,<br>built in glass &amp; light.</h1>
+        <p>Avant-garde streetwear engineered with architectural form, tactile fabrics and visual harmony. New season, new silhouette.</p>
+        <button class="pill-cta" onclick="switchTab('catalog')">VIEW COLLECTION <span class="dot"></span></button>
+      </div>
+      <div class="hero-stage">
+        <div class="hero-card glass refract">
+          <div class="inner">
+            <img src="img/blast.png" alt="Blast T-Shirt" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 400%22><rect fill=%22%23EAF1FB%22 width=%22400%22 height=%22400%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2220%22 fill=%22%2364748B%22>Blast T-Shirt</text></svg>'">
+          </div>
+        </div>
+        <div class="chip glass c1">₽ 1 900<small>Blast T-Shirt</small></div>
+        <div class="chip glass c2">100% Cotton<small>Limited Edition</small></div>
+      </div>
+    </div>
+  </section>
+  <div class="container">
+    <div class="section-head"><div><h2 class="section-title">FEATURED DROP</h2><span class="section-sub">Exclusive Release · December 2026</span></div></div>
+    <div class="grid" id="topGrid"></div>
+  </div>
+</div>
+
+<div class="tab-content" id="catalogTab">
+  <div class="container">
+    <div class="section-head"><div><h2 class="section-title">CATALOG</h2><span class="section-sub" id="countLabel"></span></div></div>
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">ALL</button>
+      <button class="filter-btn" data-filter="tops">TOPS</button>
+    </div>
+    <div class="grid" id="catalogGrid"></div>
+  </div>
+</div>
+
+<div class="tab-content" id="wishlistTab">
+  <div class="container">
+    <div class="section-head"><div><h2 class="section-title">WISHLIST</h2><span class="section-sub" id="wishlistCount">0 items</span></div></div>
+    <div id="wishlistContent"></div>
+  </div>
+</div>
+
+<div class="tab-content" id="productTab">
+  <div class="container">
+    <button class="back-btn" onclick="goBack()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Back to catalog</button>
+    <div class="product-page" id="productPage"></div>
+  </div>
+</div>
+
+<div class="tab-content" id="cartTab">
+  <div class="container">
+    <div class="section-head"><h2 class="section-title">CART</h2></div>
+    <div id="cartContent"></div>
+  </div>
+</div>
+
+<div class="tab-content" id="checkoutTab">
+  <div class="container">
+    <button class="back-btn" onclick="switchTab('cart')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Back to cart</button>
+    <div class="checkout-page">
+      <form class="checkout-form glass" id="checkoutForm" onsubmit="submitOrder(event)">
+        <h2>Checkout</h2>
+        <div class="form-section">
+          <div class="form-section-title">Contact Information</div>
+          <div class="form-row">
+            <div class="form-group"><label for="firstName">First Name *</label><input type="text" id="firstName" required><span class="form-error">Please enter your first name</span></div>
+            <div class="form-group"><label for="lastName">Last Name *</label><input type="text" id="lastName" required><span class="form-error">Please enter your last name</span></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="email">Email *</label><input type="email" id="email" required><span class="form-error">Please enter a valid email</span></div>
+            <div class="form-group"><label for="phone">Phone *</label><input type="tel" id="phone" placeholder="+7 (999) 123-45-67" required><span class="form-error">Please enter a valid phone number</span></div>
+          </div>
+        </div>
+        <div class="form-section">
+          <div class="form-section-title">Delivery Address</div>
+          <div class="form-row">
+            <div class="form-group"><label for="city">City *</label><input type="text" id="city" required><span class="form-error">Please enter your city</span></div>
+            <div class="form-group"><label for="zip">Postal Code *</label><input type="text" id="zip" required><span class="form-error">Please enter postal code</span></div>
+          </div>
+          <div class="form-group full" style="margin-bottom:16px"><label for="address">Street Address *</label><input type="text" id="address" required><span class="form-error">Please enter your address</span></div>
+          <div class="form-group full"><label for="comment">Comment (optional)</label><textarea id="comment" placeholder="Apartment number, delivery instructions..."></textarea></div>
+        </div>
+        <div class="form-section">
+          <div class="form-section-title">Delivery Method</div>
+          <div class="radio-group">
+            <div class="radio-option selected" onclick="selectRadio(this,'delivery','courier')"><input type="radio" name="delivery" value="courier" checked><label>Courier Delivery (1-3 days)</label></div>
+            <div class="radio-option" onclick="selectRadio(this,'delivery','pickup')"><input type="radio" name="delivery" value="pickup"><label>Pickup Point (2-5 days)</label></div>
+            <div class="radio-option" onclick="selectRadio(this,'delivery','post')"><input type="radio" name="delivery" value="post"><label>Russian Post (5-14 days)</label></div>
+          </div>
+        </div>
+        <div class="form-section">
+          <div class="form-section-title">Payment Method</div>
+          <div class="radio-group">
+            <div class="radio-option selected" onclick="selectRadio(this,'payment','card')"><input type="radio" name="payment" value="card" checked><label>Credit/Debit Card</label></div>
+            <div class="radio-option" onclick="selectRadio(this,'payment','cash')"><input type="radio" name="payment" value="cash"><label>Cash on Delivery</label></div>
+          </div>
+        </div>
+        <div class="form-section">
+          <div class="form-section-title">Promo Code</div>
+          <div class="promo-row">
+            <input type="text" id="promoCode" placeholder="Enter promo code">
+            <button type="button" id="promoApplyBtn" onclick="applyPromo()">Apply</button>
+          </div>
+          <div id="promoApplied" class="promo-applied" style="display:none">
+            <span>✓ <span id="promoCodeText"></span> applied — 10% off</span>
+            <button type="button" onclick="removePromo()">Remove</button>
+          </div>
+          <div id="promoMessage" style="margin-top:8px;font-size:13px;display:none"></div>
+        </div>
+        <div class="checkbox-group">
+          <input type="checkbox" id="privacy" required>
+          <label for="privacy">I agree to the <a href="#" onclick="event.preventDefault();openLegal('privacy')">Privacy Policy</a> and <a href="#" onclick="event.preventDefault();openLegal('terms')">Terms of Service</a> *</label>
+        </div>
+        <button type="submit" class="checkout-submit" id="checkoutSubmitBtn">Place Order</button>
+      </form>
+      <div class="order-summary glass">
+        <h3>Order Summary</h3>
+        <div class="summary-items" id="checkoutItems"></div>
+        <div class="summary-divider"></div>
+        <div class="summary-row"><span>Subtotal</span><span id="checkoutSubtotal">₽ 0</span></div>
+        <div class="summary-row"><span>Shipping</span><span id="checkoutShipping">₽ 500</span></div>
+        <div class="summary-row" id="promoDiscountRow" style="display:none;color:#8FC1FF"><span>Promo Discount</span><span id="checkoutDiscount">- ₽ 0</span></div>
+        <div class="summary-row total"><span>Total</span><span id="checkoutTotal">₽ 0</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="tab-content" id="successTab">
+  <div class="container">
+    <div class="order-success glass">
+      <div class="icon">✓</div>
+      <h2>Order Placed Successfully!</h2>
+      <div class="order-number">Order Number: <span id="orderNumber">#WX-000000</span></div>
+      <p style="color:rgba(255,255,255,.7);margin-bottom:32px;max-width:500px;margin-inline:auto">Thank you for your purchase! We've sent a confirmation email with your order details. Your items will be prepared and shipped within 1-2 business days.</p>
+      <div class="details">
+        <div class="row"><span class="label">Estimated Delivery</span><span class="value">Dec 12-15, 2026</span></div>
+        <div class="row"><span class="label">Tracking Number</span><span class="value">Will be sent via email</span></div>
+        <div class="row"><span class="label">Customer Support</span><span class="value">support@wexchs.ru</span></div>
+      </div>
+      <button class="pill-cta" onclick="switchTab('home')">Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<div class="tab-content" id="aboutTab">
+  <div class="container">
+    <div class="section-head"><div><h2 class="section-title">ABOUT WEXCHS</h2><span class="section-sub">Our Story & Philosophy</span></div></div>
+    
+    <div class="content-section glass">
+      <h3>Avant-garde streetwear from Moscow</h3>
+      <p>wexchs was born in 2024 from a simple idea: streetwear should be more than just clothing. It should be architecture you wear, a statement of visual harmony, and a tactile experience that connects you to the future of fashion.</p>
+      <p>Every piece we create is designed in our Moscow studio and crafted with premium materials sourced from the finest suppliers. We believe in limited editions, sustainable practices, and pushing the boundaries of what streetwear can be.</p>
+      <p>Our signature liquid glass aesthetic isn't just a design choice — it's a philosophy. We see fashion as fluid, transparent, and ever-evolving. Just like glass, our pieces reflect light, adapt to their environment, and create something beautiful from simplicity.</p>
+    </div>
+
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="icon">🎨</div>
+        <h4>Design First</h4>
+        <p>Every detail matters. From fabric selection to final stitch, we obsess over perfection.</p>
+      </div>
+      <div class="value-card">
+        <div class="icon">🌱</div>
+        <h4>Sustainable</h4>
+        <p>Limited production runs mean less waste. Quality over quantity, always.</p>
+      </div>
+      <div class="value-card">
+        <div class="icon">🇷🇺</div>
+        <h4>Made in Russia</h4>
+        <p>Proudly designed and manufactured in Moscow with local artisans.</p>
+      </div>
+    </div>
+
+    <div class="content-section glass">
+      <h3>Our Process</h3>
+      <p>Each wexchs piece goes through a rigorous design process. We start with architectural sketches, move to fabric prototyping, and finish with meticulous quality control. The result is clothing that feels as considered as it looks.</p>
+      <p>We work with a small network of trusted manufacturers who share our commitment to quality and ethical production. Every garment is inspected by hand before it leaves our studio.</p>
+    </div>
+  </div>
+</div>
+
+<div class="tab-content" id="lookbookTab">
+  <div class="container">
+    <div class="section-head"><div><h2 class="section-title">LOOKBOOK</h2><span class="section-sub">Collection 2026 · Behind the Scenes</span></div></div>
+    <div class="lookbook-grid">
+      <div class="lookbook-item">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80" alt="Look 1" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 500%22><rect fill=%22%23EAF1FB%22 width=%22400%22 height=%22500%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2220%22 fill=%22%2364748B%22>Look 1</text></svg>'">
+        <div class="lookbook-overlay"><h4>Urban Explorer</h4><p>Blast T-Shirt · Cargo Pants</p></div>
+      </div>
+      <div class="lookbook-item">
+        <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&q=80" alt="Look 2" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 500%22><rect fill=%22%23EAF1FB%22 width=%22400%22 height=%22500%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2220%22 fill=%22%2364748B%22>Look 2</text></svg>'">
+        <div class="lookbook-overlay"><h4>Night Vision</h4><p>Minimal Windbreaker · Tech Hoodie</p></div>
+      </div>
+      <div class="lookbook-item">
+        <img src="https://images.unsplash.com/photo-1492447166138-50c3889fccb1?w=600&q=80" alt="Look 3" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 500%22><rect fill=%22%23EAF1FB%22 width=%22400%22 height=%22500%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2220%22 fill=%22%2364748B%22>Look 3</text></svg>'">
+        <div class="lookbook-overlay"><h4>Studio Session</h4><p>Graphic Tee · Wide Leg Trousers</p></div>
+      </div>
+      <div class="lookbook-item">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&q=80" alt="Look 4" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 500%22><rect fill=%22%23EAF1FB%22 width=%22400%22 height=%22500%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2220%22 fill=%22%2364748B%22>Look 4</text></svg>'">
+        <div class="lookbook-overlay"><h4>Street Style</h4><p>Aero Puffer · Signature Runner</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="tab-content" id="contactTab">
+  <div class="container">
+    <div class="section-head"><div><h2 class="section-title">CONTACT US</h2><span class="section-sub">We'd love to hear from you</span></div></div>
+    <div class="contact-grid">
+      <div class="contact-info glass">
+        <h3>Get in Touch</h3>
+        <div class="info-item"><div class="label">Email</div><div class="value"><a href="mailto:support@wexchs.ru">support@wexchs.ru</a></div></div>
+        <div class="info-item"><div class="label">Phone</div><div class="value">+7 (800) 555-35-35</div></div>
+        <div class="info-item"><div class="label">Telegram</div><div class="value"><a href="#">@wexchs_support</a></div></div>
+        <div class="info-item"><div class="label">Instagram</div><div class="value"><a href="#">@wexchs.official</a></div></div>
+        <div class="info-item"><div class="label">Address</div><div class="value">Moscow, Russia</div></div>
+        <div class="info-item"><div class="label">Hours</div><div class="value">Mon-Fri: 10:00-19:00</div></div>
+      </div>
+      <div id="contactFormWrap">
+        <form class="glass" style="padding:32px;border-radius:32px" id="contactForm" onsubmit="handleContact(event)">
+          <h3 style="font-family:'Blocky',sans-serif;font-size:24px;margin-bottom:24px">Send us a message</h3>
+          <div class="form-group" style="margin-bottom:16px"><label for="contactName">Name *</label><input type="text" id="contactName" required></div>
+          <div class="form-group" style="margin-bottom:16px"><label for="contactEmail">Email *</label><input type="email" id="contactEmail" required></div>
+          <div class="form-group" style="margin-bottom:16px"><label for="contactSubject">Subject</label><input type="text" id="contactSubject"></div>
+          <div class="form-group" style="margin-bottom:24px"><label for="contactMessage">Message *</label><textarea id="contactMessage" rows="5" required></textarea></div>
+          <button type="submit" class="checkout-submit" id="contactSubmitBtn">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="tab-content" id="faqTab">
+  <div class="container">
+    <div class="section-head"><div><h2 class="section-title">FAQ</h2><span class="section-sub">Frequently Asked Questions</span></div></div>
+    <div style="max-width:800px;margin:0 auto">
+      <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)"><span>What is wexchs?</span><span class="arrow">▼</span></div><div class="faq-answer"><p>wexchs is an avant-garde streetwear brand based in Moscow, Russia. We create limited-edition designer clothing with architectural form, tactile fabrics, and visual harmony.</p></div></div>
+      <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)"><span>Where are your products made?</span><span class="arrow">▼</span></div><div class="faq-answer"><p>All our products are designed in Moscow and manufactured in Russia using premium materials from local suppliers.</p></div></div>
+      <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)"><span>How do I find my size?</span><span class="arrow">▼</span></div><div class="faq-answer"><p>Each product page includes a Size Guide link with detailed measurements. Our items generally have an oversized/relaxed fit — if you're between sizes, we recommend sizing down for a more fitted look.</p></div></div>
+      <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)"><span>What payment methods do you accept?</span><span class="arrow">▼</span></div><div class="faq-answer"><p>We accept credit/debit cards (Visa, Mastercard, Mir) and cash on delivery. All transactions are processed through encrypted, PCI-compliant payment gateways.</p></div></div>
+      <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)"><span>How long does delivery take?</span><span class="arrow">▼</span></div><div class="faq-answer"><p>Courier: 1-3 days. Pickup Point: 2-5 days. Russian Post: 5-14 days. These are estimates and may vary by location.</p></div></div>
+      <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)"><span>What is your return policy?</span><span class="arrow">▼</span></div><div class="faq-answer"><p>Items may be returned within 14 days of delivery in original, unworn condition with tags attached. See our Shipping & Returns page for full details.</p></div></div>
+      <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)"><span>How should I care for my wexchs items?</span><span class="arrow">▼</span></div><div class="faq-answer"><p>Most items are machine washable in cold water. Avoid bleach and tumble drying. Check the care label on each product for specific instructions.</p></div></div>
+      <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)"><span>Are your products limited edition?</span><span class="arrow">▼</span></div><div class="faq-answer"><p>Yes. Most of our drops are produced in limited quantities. Once an item sells out, it may not be restocked.</p></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="tab-content" id="shippingTab">
+  <div class="container">
+    <div class="section-head"><div><h2 class="section-title">SHIPPING & RETURNS</h2><span class="section-sub">Everything you need to know</span></div></div>
+    
+    <div class="content-section glass" id="shipping-methods">
+      <h3>Shipping Methods</h3>
+      <ul>
+        <li><strong>Courier Delivery (1-3 days):</strong> Direct delivery to your address by our courier partners. Available in major cities across Russia.</li>
+        <li><strong>Pickup Point (2-5 days):</strong> Collect your order from a convenient pickup location near you. Over 5,000 pickup points nationwide.</li>
+        <li><strong>Russian Post (5-14 days):</strong> Standard postal delivery to any address in Russia. Tracking number provided.</li>
+      </ul>
+    </div>
+
+    <div class="content-section glass" id="shipping-costs">
+      <h3>Shipping Costs</h3>
+      <ul>
+        <li>Free shipping on orders over ₽ 5,000</li>
+        <li>Standard shipping fee: ₽ 500 for orders under ₽ 5,000</li>
+        <li>Express courier delivery: ₽ 800 (1-2 days)</li>
+      </ul>
+    </div>
+
+    <div class="content-section glass" id="returns-policy">
+      <h3>Returns Policy</h3>
+      <p>We want you to be completely satisfied with your purchase. If for any reason you are not, you may return items under the following conditions:</p>
+      <ul>
+        <li>Items must be returned within 14 days of delivery</li>
+        <li>Items must be unworn, unwashed, and in original condition with all tags attached</li>
+        <li>Original packaging must be intact</li>
+        <li>Custom or personalized items are non-returnable</li>
+        <li>Sale items are final sale and cannot be returned</li>
+      </ul>
+    </div>
+
+    <div class="content-section glass" id="how-to-return">
+      <h3>How to Return</h3>
+      <ol>
+        <li>Contact our customer support at <a href="mailto:support@wexchs.ru" style="color:#8FC1FF">support@wexchs.ru</a> with your order number</li>
+        <li>We will provide a return shipping label</li>
+        <li>Pack the item securely and attach the label</li>
+        <li>Drop off at any courier location or pickup point</li>
+        <li>Once we receive and inspect the item, your refund will be processed within 10 business days</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<div class="tab-content" id="notFoundTab">
+  <div class="container">
+    <div class="not-found glass">
+      <div class="code">404</div>
+      <h2>Page Not Found</h2>
+      <p>Sorry, the page you're looking for doesn't exist or has been moved.</p>
+      <button class="pill-cta" onclick="switchTab('home')">Go Home</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="searchModal">
+  <div class="modal" style="max-width:600px">
+    <button class="modal-close" onclick="closeSearch()">✕</button>
+    <h3>Search</h3>
+    <div class="search-input-wrap">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="searchInput" placeholder="Search products..." oninput="handleSearch(this.value)">
+    </div>
+    <div class="search-results" id="searchResults">
+      <div class="search-empty"><div class="ic">🔍</div><p>Start typing to search products</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="sizeGuideModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeSizeGuide()">✕</button>
+    <h3>Size Guide</h3>
+    <table class="size-table">
+      <thead><tr><th>Size</th><th>Chest (cm)</th><th>Length (cm)</th><th>Shoulder (cm)</th></tr></thead>
+      <tbody>
+        <tr><td>S</td><td>96-100</td><td>68</td><td>44</td></tr>
+        <tr><td>M</td><td>100-104</td><td>70</td><td>46</td></tr>
+        <tr><td>L</td><td>104-108</td><td>72</td><td>48</td></tr>
+        <tr><td>XL</td><td>108-112</td><td>74</td><td>50</td></tr>
+      </tbody>
+    </table>
+    <p class="size-guide-note"><strong>How to measure:</strong> Chest — measure around the fullest part of your chest. Length — from the highest point of the shoulder to the bottom hem. Shoulder — from one shoulder seam to the other.</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="legalModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeLegal()">✕</button>
+    <div id="legalContent"></div>
+  </div>
+</div>
+
+<div class="cookie-banner glass" id="cookieBanner">
+  <h4>We use cookies 🍪</h4>
+  <p>We use cookies to enhance your browsing experience, serve personalized ads or content, and analyze our traffic. By clicking "Accept All", you consent to our use of cookies.</p>
+  <div class="actions">
+    <button class="accept" onclick="acceptCookies()">Accept All</button>
+    <button class="decline" onclick="declineCookies()">Decline</button>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo blocky" onclick="switchTab('home')" style="cursor:pointer">wex<span>chs</span></div>
+        <p>Avant-garde streetwear engineered with architectural form, tactile fabrics and visual harmony. Made in Russia.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" aria-label="Telegram"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 4.5L2.5 12l6 2 2 6 3-4 5 4 3-15.5z"/></svg></a>
+          <a href="#" aria-label="VK"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8c0 6 4 10 8 10s8-4 8-10"/><path d="M8 12c1 2 2 3 4 3s3-1 4-3"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a onclick="switchTab('home')">Featured</a></li>
+          <li><a onclick="switchTab('catalog')">Catalog</a></li>
+          <li><a onclick="switchTab('cart')">Cart</a></li>
+          <li><a onclick="switchTab('wishlist')">Wishlist</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a onclick="switchTab('shipping')">Shipping & Returns</a></li>
+          <li><a onclick="switchTab('faq')">FAQ</a></li>
+          <li><a onclick="switchTab('contact')">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact">
+          <strong>Email</strong>support@wexchs.ru
+          <strong style="margin-top:12px">Phone</strong>+7 (800) 555-35-35
+          <strong style="margin-top:12px">Address</strong>Moscow, Russia
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 wexchs. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a onclick="openLegal('privacy')">Privacy Policy</a>
+        <a onclick="openLegal('terms')">Terms of Service</a>
+        <a onclick="openLegal('cookies')">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top" id="scrollTopBtn" onclick="scrollToTop()" aria-label="Scroll to top">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<div id="toast"></div>
+
+<script>
+const products=[
+ {id:1,name:'Blast T-Shirt',cat:'tops',price:1900,tag:'new',img:'img/blast.png',stock:'low',desc:'Limited edition graphic tee featuring the signature Blast artwork. Crafted from 100% premium combed cotton with a relaxed oversized fit. Screen-printed with water-based inks for a soft, breathable finish that lasts.',material:'100% Combed Cotton',fit:'Oversized / Relaxed',care:'Machine wash cold',origin:'Made in Russia'}
+];
+const SIZES=['S','M','L','XL'];
+let cart=[],sel={},currentProduct=null,promoApplied=false;
+let wishlist=[];
+let lastRemovedItem=null;
+let contactCooldown=false;
+const fmt=n=>n.toLocaleString('ru-RU')+' ₽';
+
+// Safe localStorage
+const storage={
+ get(key){try{return localStorage.getItem(key)}catch(e){return null}},
+ set(key,val){try{localStorage.setItem(key,val)}catch(e){}},
+ remove(key){try{localStorage.removeItem(key)}catch(e){}}
+};
+
+function loadCart(){
+ const saved=storage.get('wexchs_cart');
+ if(saved){try{cart=JSON.parse(saved)}catch(e){cart=[]}}
+ const w=storage.get('wexchs_wishlist');
+ if(w){try{wishlist=JSON.parse(w)}catch(e){wishlist=[]}}
+}
+function saveCart(){storage.set('wexchs_cart',JSON.stringify(cart))}
+function saveWishlist(){storage.set('wexchs_wishlist',JSON.stringify(wishlist))}
+function isInWishlist(id){return wishlist.includes(id)}
+function toggleWishlist(id,e){
+ if(e)e.stopPropagation();
+ if(isInWishlist(id)){wishlist=wishlist.filter(x=>x!==id);toast('♡','Removed from wishlist')}
+ else{wishlist.push(id);toast('❤️','Added to wishlist')}
+ saveWishlist();wishlistBadge();renderTop();renderCatalog(curFilter);renderWishlist();
+}
+function wishlistBadge(){const n=wishlist.length,b=document.getElementById('wishlistBadge');b.textContent=n;b.classList.toggle('hidden',!n)}
+
+function getStockBadge(stock){
+ if(stock==='sold-out')return'<div class="stock-badge sold-out">SOLD OUT</div>';
+ if(stock==='low')return'<div class="stock-badge low-stock">ONLY 3 LEFT</div>';
+ return'<div class="stock-badge in-stock">IN STOCK</div>';
+}
+
+function card(p){
+ const s=sel[p.id]||'';const fav=isInWishlist(p.id);
+ return `<div class="card glass">
+   <div class="card-photo">
+     <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 400%22><rect fill=%22%23EAF1FB%22 width=%22400%22 height=%22400%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2220%22 fill=%22%2364748B%22>${encodeURIComponent(p.name)}</text></svg>'">
+     ${p.tag?`<span class="badge ${p.tag}">${p.tag.toUpperCase()}</span>`:''}
+     ${getStockBadge(p.stock)}
+   </div>
+   <div class="card-body">
+     <div class="card-name">${p.name}</div>
+     <div class="card-cat">${p.cat}</div>
+     <div class="card-price">${fmt(p.price)}</div>
+     <div class="sizes">
+       ${SIZES.map(z=>`<button class="size ${s===z?'sel':''}" onclick="pick(${p.id},'${z}')">${z}</button>`).join('')}
+       <span class="size-guide-link" onclick="openSizeGuide()">Size Guide</span>
+     </div>
+     <div class="card-actions">
+       <button class="view" onclick="openProduct(${p.id})">VIEW</button>
+       <button class="fav ${fav?'active':''}" onclick="toggleWishlist(${p.id},event)" aria-label="Add to wishlist">
+         <svg viewBox="0 0 24 24" fill="${fav?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+       </button>
+     </div>
+   </div>
+ </div>`;
+}
+
+function renderTop(){
+ document.getElementById('topGrid').innerHTML=products.map(card).join('');
+ setTimeout(staggerCards,50);
+}
+function renderCatalog(f){
+ const list=f==='all'?products:products.filter(p=>p.cat===f);
+ document.getElementById('catalogGrid').innerHTML=list.map(card).join('');
+ document.getElementById('countLabel').textContent=list.length+' item'+(list.length!==1?'s':'');
+ setTimeout(staggerCards,50);
+}
+function pick(id,z){sel[id]=sel[id]===z?null:z;renderTop();renderCatalog(curFilter)}
+let curFilter='all';
+
+function staggerCards(){
+ const cards=document.querySelectorAll('.card:not(.visible)');
+ cards.forEach((card,i)=>{setTimeout(()=>card.classList.add('visible'),i*80)});
+}
+
+// Intersection Observer для stagger при скролле
+const observer=new IntersectionObserver((entries)=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('visible');
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:0.1});
+
+function observeCards(){
+ document.querySelectorAll('.card').forEach(card=>{
+  if(!card.classList.contains('visible'))observer.observe(card);
+ });
+}
+
+function openProduct(id){
+ const p=products.find(x=>x.id===id);if(!p)return;
+ currentProduct=p;
+ const s=sel[p.id]||'';
+ const shareUrl=encodeURIComponent(window.location.origin+window.location.pathname);
+ const shareText=encodeURIComponent(`Check out ${p.name} on wexchs`);
+ document.getElementById('productPage').innerHTML=`
+   <div class="product-gallery glass">
+     <div class="inner">
+       <img src="${p.img}" alt="${p.name}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 400%22><rect fill=%22%23EAF1FB%22 width=%22400%22 height=%22400%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2220%22 fill=%22%2364748B%22>${encodeURIComponent(p.name)}</text></svg>'">
+     </div>
+     ${p.tag?`<span class="badge glass ${p.tag}">${p.tag.toUpperCase()}</span>`:''}
+     ${getStockBadge(p.stock)}
+   </div>
+   <div class="product-details">
+     <div class="breadcrumb">Home / Catalog / <span>${p.cat}</span></div>
+     <h1>${p.name}</h1>
+     <div class="tag-row">
+       <span class="tag">Limited Edition</span>
+       <span class="tag">December 2026</span>
+       ${p.tag?`<span class="tag">${p.tag.toUpperCase()}</span>`:''}
+     </div>
+     <div class="price">${fmt(p.price)}</div>
+     <p class="desc">${p.desc}</p>
+     <div class="specs">
+       <div class="spec"><div class="label">Material</div><div class="value">${p.material}</div></div>
+       <div class="spec"><div class="label">Fit</div><div class="value">${p.fit}</div></div>
+       <div class="spec"><div class="label">Care</div><div class="value">${p.care}</div></div>
+       <div class="spec"><div class="label">Origin</div><div class="value">${p.origin}</div></div>
+     </div>
+     <div class="sizes-label">Select Size <span class="size-guide-link" onclick="openSizeGuide()" style="margin-left:8px">Size Guide</span></div>
+     <div class="sizes">
+       ${SIZES.map(z=>`<button class="size ${s===z?'sel':''}" onclick="pickProductSize(${p.id},'${z}')">${z}</button>`).join('')}
+     </div>
+     <button class="product-add" id="productAddBtn" onclick="addFromProduct()">ADD TO CART</button>
+     <div class="share-section">
+       <div class="share-label">Share this product</div>
+       <div class="share-buttons">
+         <button class="share-btn" onclick="shareProduct('telegram','${shareUrl}','${shareText}')" aria-label="Share on Telegram">
+           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 4.5L2.5 12l6 2 2 6 3-4 5 4 3-15.5z"/></svg>
+         </button>
+         <button class="share-btn" onclick="shareProduct('vk','${shareUrl}','${shareText}')" aria-label="Share on VK">
+           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8c0 6 4 10 8 10s8-4 8-10"/><path d="M8 12c1 2 2 3 4 3s3-1 4-3"/></svg>
+         </button>
+         <button class="share-btn" onclick="shareProduct('whatsapp','${shareUrl}','${shareText}')" aria-label="Share on WhatsApp">
+           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+         </button>
+         <button class="share-btn" onclick="copyLink('${shareUrl}')" aria-label="Copy link">
+           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+         </button>
+       </div>
+     </div>
+   </div>
+ `;
+ switchTab('product');
+}
+
+function shareProduct(platform,url,text){
+ let shareUrl='';
+ if(platform==='telegram')shareUrl=`https://t.me/share/url?url=${url}&text=${text}`;
+ else if(platform==='vk')shareUrl=`https://vk.com/share.php?url=${url}&title=${text}`;
+ else if(platform==='whatsapp')shareUrl=`https://wa.me/?text=${text}%20${url}`;
+ window.open(shareUrl,'_blank');
+}
+
+function copyLink(url){
+ navigator.clipboard.writeText(decodeURIComponent(url)).then(()=>toast('🔗','Link copied!'));
+}
+
+function pickProductSize(id,z){
+ sel[id]=sel[id]===z?null:z;
+ const s=sel[id]||'';
+ document.querySelectorAll('#productTab .size').forEach(btn=>{btn.classList.toggle('sel',btn.textContent.trim()===s)});
+ renderTop();renderCatalog(curFilter);
+}
+function addFromProduct(){
+ if(!currentProduct)return;
+ const size=sel[currentProduct.id];
+ if(!size){toast('⚠️','Pick a size first');return}
+ const it=cart.find(x=>x.id===currentProduct.id&&x.size===size);
+ it?it.qty++:cart.push({id:currentProduct.id,name:currentProduct.name,price:currentProduct.price,img:currentProduct.img,size,qty:1});
+ saveCart();badge();toast('✓','Added to cart');
+ const btn=document.getElementById('productAddBtn');
+ btn.classList.add('ok');btn.textContent='ADDED ✓';
+ setTimeout(()=>{btn.classList.remove('ok');btn.textContent='ADD TO CART'},1500);
+}
+
+function goBack(){
+ // Всегда возвращаем в каталог, чтобы не ломать навигацию
+ switchTab('catalog');
+}
+
+function qty(id,size,d){
+ const it=cart.find(x=>x.id===id&&x.size===size);if(!it)return;
+ it.qty+=d;if(it.qty<=0)cart=cart.filter(x=>!(x.id===id&&x.size===size));
+ saveCart();badge();renderCart();
+}
+
+function rm(id,size){
+ const item=cart.find(x=>x.id===id&&x.size===size);
+ if(!item)return;
+ 
+ // Сохраняем для undo
+ lastRemovedItem={...item,index:cart.findIndex(x=>x.id===id&&x.size===size)};
+ 
+ // Анимация удаления
+ const el=document.querySelector(`.ci[data-id="${id}"][data-size="${size}"]`);
+ if(el){
+  el.classList.add('removing');
+  setTimeout(()=>{
+   cart=cart.filter(x=>!(x.id===id&&x.size===size));
+   saveCart();badge();renderCart();
+   toastWithUndo('🗑️','Item removed');
+  },300);
+ }else{
+  cart=cart.filter(x=>!(x.id===id&&x.size===size));
+  saveCart();badge();renderCart();
+  toastWithUndo('🗑️','Item removed');
+ }
+}
+
+function undoRemove(){
+ if(lastRemovedItem){
+  cart.splice(lastRemovedItem.index,0,lastRemovedItem);
+  lastRemovedItem=null;
+  saveCart();badge();renderCart();
+  toast('↩️','Item restored');
+ }
+}
+
+function badge(){const n=cart.reduce((s,i)=>s+i.qty,0),b=document.getElementById('cartBadge');b.textContent=n;b.classList.toggle('hidden',!n)}
+
+function renderCart(){
+ const el=document.getElementById('cartContent');
+ if(!cart.length){
+  el.innerHTML=`<div class="empty glass"><div class="ic">🫧</div><h3>Your cart is empty</h3><p>Add something beautiful to get started.</p><button class="pill-cta" onclick="switchTab('catalog')">BROWSE CATALOG</button></div>`;
+  return;
+ }
+ const sub=cart.reduce((s,i)=>s+i.price*i.qty,0),ship=sub>5000?0:500,total=sub+ship;
+ el.innerHTML=`<div class="cart-wrap">
+  <div class="cart-list">${cart.map(i=>`
+   <div class="ci glass" data-id="${i.id}" data-size="${i.size}">
+     <div class="ci-img"><img src="${i.img}" alt="${i.name}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%23EAF1FB%22 width=%22100%22 height=%22100%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2212%22 fill=%22%2364748B%22>${encodeURIComponent(i.name)}</text></svg>'"></div>
+     <div class="ci-info">
+       <div><div class="ci-name">${i.name}</div><div class="ci-meta">Size ${i.size} · ${fmt(i.price)} each</div></div>
+       <div class="ci-actions">
+         <div class="qty"><button onclick="qty(${i.id},'${i.size}',-1)">−</button><span>${i.qty}</span><button onclick="qty(${i.id},'${i.size}',1)">+</button></div>
+         <button class="rm" onclick="rm(${i.id},'${i.size}')">Remove</button>
+       </div>
+     </div>
+     <div class="ci-price">${fmt(i.price*i.qty)}</div>
+   </div>`).join('')}</div>
+  <div class="summary glass">
+    <h3>Order Summary</h3>
+    <div class="row"><span>Subtotal</span><span>${fmt(sub)}</span></div>
+    <div class="row"><span>Shipping</span><span>${ship?fmt(ship):'Free'}</span></div>
+    <div class="row total"><span>Total</span><span>${fmt(total)}</span></div>
+    <button class="checkout-btn" onclick="switchTab('checkout')">PROCEED TO CHECKOUT →</button>
+  </div></div>`;
+}
+
+function renderWishlist(){
+ const el=document.getElementById('wishlistContent');
+ const countEl=document.getElementById('wishlistCount');
+ const wishlistProducts=products.filter(p=>wishlist.includes(p.id));
+ countEl.textContent=wishlistProducts.length+' item'+(wishlistProducts.length!==1?'s':'');
+ if(!wishlistProducts.length){
+  el.innerHTML=`<div class="empty glass"><div class="ic">♡</div><h3>Your wishlist is empty</h3><p>Save your favorite items for later.</p><button class="pill-cta" onclick="switchTab('catalog')">BROWSE CATALOG</button></div>`;
+  return;
+ }
+ el.innerHTML=`<div class="grid">${wishlistProducts.map(card).join('')}</div>`;
+ setTimeout(observeCards,50);
+}
+
+function renderCheckoutSummary(){
+ const itemsEl=document.getElementById('checkoutItems');
+ const sub=cart.reduce((s,i)=>s+i.price*i.qty,0);
+ const ship=sub>5000?0:500;
+ const discount=promoApplied?Math.round(sub*0.1):0;
+ const total=sub+ship-discount;
+ itemsEl.innerHTML=cart.map(i=>`
+   <div class="summary-item">
+     <div class="summary-item-img"><img src="${i.img}" alt="${i.name}" onerror="this.style.display='none'"></div>
+     <div class="summary-item-info"><div class="summary-item-name">${i.name}</div><div class="summary-item-meta">Size ${i.size} · Qty ${i.qty}</div></div>
+     <div class="summary-item-price">${fmt(i.price*i.qty)}</div>
+   </div>`).join('');
+ document.getElementById('checkoutSubtotal').textContent=fmt(sub);
+ document.getElementById('checkoutShipping').textContent=ship?fmt(ship):'Free';
+ document.getElementById('checkoutTotal').textContent=fmt(total);
+ if(promoApplied){
+  document.getElementById('promoDiscountRow').style.display='flex';
+  document.getElementById('checkoutDiscount').textContent='- '+fmt(discount);
+ }else{
+  document.getElementById('promoDiscountRow').style.display='none';
+ }
+}
+
+function selectRadio(el,name,value){
+ document.querySelectorAll(`input[name="${name}"]`).forEach(r=>r.checked=false);
+ el.querySelector('input').checked=true;
+ document.querySelectorAll(`input[name="${name}"]`).forEach(r=>r.closest('.radio-option').classList.remove('selected'));
+ el.classList.add('selected');
+}
+
+function applyPromo(){
+ const code=document.getElementById('promoCode').value.trim().toUpperCase();
+ const msg=document.getElementById('promoMessage');
+ if(!code){msg.textContent='✗ Please enter a promo code';msg.style.color='#FF6B6B';msg.style.display='block';return}
+ if(code==='WEXCHS10'){
+  promoApplied=true;
+  document.getElementById('promoCode').disabled=true;
+  document.getElementById('promoApplyBtn').style.display='none';
+  document.getElementById('promoCodeText').textContent=code;
+  document.getElementById('promoApplied').style.display='flex';
+  msg.style.display='none';
+  renderCheckoutSummary();
+ }else{
+  promoApplied=false;
+  msg.textContent='✗ Invalid promo code';
+  msg.style.color='#FF6B6B';msg.style.display='block';
+  renderCheckoutSummary();
+ }
+}
+
+function removePromo(){
+ promoApplied=false;
+ document.getElementById('promoCode').disabled=false;
+ document.getElementById('promoCode').value='';
+ document.getElementById('promoApplyBtn').style.display='block';
+ document.getElementById('promoApplied').style.display='none';
+ document.getElementById('promoMessage').style.display='none';
+ renderCheckoutSummary();
+}
+
+function validateForm(){
+ let valid=true;
+ const fields=['firstName','lastName','email','phone','city','zip','address'];
+ fields.forEach(id=>{const el=document.getElementById(id);const group=el.closest('.form-group');if(!el.value.trim()){group.classList.add('error');valid=false}else{group.classList.remove('error')}});
+ const email=document.getElementById('email');
+ if(email.value&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)){email.closest('.form-group').classList.add('error');valid=false}
+ const phone=document.getElementById('phone');
+ if(phone.value&&!/^[\d\s\+\-\(\)]{10,}$/.test(phone.value)){phone.closest('.form-group').classList.add('error');valid=false}
+ const privacy=document.getElementById('privacy');
+ if(!privacy.checked){toast('⚠️','Please accept the Privacy Policy');valid=false}
+ return valid;
+}
+
+async function submitOrder(e){
+ e.preventDefault();
+ const btn=document.getElementById('checkoutSubmitBtn');
+ if(btn.disabled)return; // защита от двойного клика
+ 
+ if(!validateForm()){toast('⚠️','Please fill in all required fields');return}
+ if(!cart.length){toast('⚠️','Your cart is empty');return}
+ 
+ btn.disabled=true;
+ btn.textContent='Processing...';
+ 
+ const orderNum='#WX-'+Math.floor(100000+Math.random()*900000);
+ 
+ // Имитация задержки обработки
+ await new Promise(r=>setTimeout(r,800));
+ 
+ document.getElementById('orderNumber').textContent=orderNum;
+ cart=[];saveCart();badge();
+ btn.disabled=false;
+ btn.textContent='Place Order';
+ switchTab('success');
+}
+
+function handleContact(e){
+ e.preventDefault();
+ if(contactCooldown)return;
+ 
+ const btn=document.getElementById('contactSubmitBtn');
+ btn.disabled=true;
+ btn.textContent='Sending...';
+ contactCooldown=true;
+ 
+ setTimeout(()=>{
+  const wrap=document.getElementById('contactFormWrap');
+  wrap.innerHTML=`
+    <div class="contact-success glass">
+      <div class="ic">✉️</div>
+      <h4>Message Sent!</h4>
+      <p>Thank you for reaching out. We'll get back to you within 24 hours.</p>
+    </div>
+  `;
+  toast('✓','Message sent successfully');
+ },600);
+ 
+ // Разблокировка через 30 секунд
+ setTimeout(()=>{
+  contactCooldown=false;
+ },30000);
+}
+
+function openSizeGuide(){
+ document.getElementById('sizeGuideModal').classList.add('active');
+ document.body.style.overflow='hidden';
+}
+function closeSizeGuide(){
+ document.getElementById('sizeGuideModal').classList.remove('active');
+ document.body.style.overflow='';
+}
+document.getElementById('sizeGuideModal').addEventListener('click',function(e){if(e.target===this)closeSizeGuide()});
+
+function openSearch(){
+ document.getElementById('searchModal').classList.add('active');
+ document.body.style.overflow='hidden';
+ setTimeout(()=>document.getElementById('searchInput').focus(),100);
+}
+function closeSearch(){
+ document.getElementById('searchModal').classList.remove('active');
+ document.body.style.overflow='';
+ document.getElementById('searchInput').value='';
+ document.getElementById('searchResults').innerHTML='<div class="search-empty"><div class="ic">🔍</div><p>Start typing to search products</p><p style="font-size:13px;margin-top:8px">Try "t-shirt", "tops", or browse our <a onclick="closeSearch();switchTab(\'catalog\')" style="color:#8FC1FF;cursor:pointer;text-decoration:underline">catalog</a></p></div>';
+}
+document.getElementById('searchModal').addEventListener('click',function(e){if(e.target===this)closeSearch()});
+
+function handleSearch(query){
+ const resultsEl=document.getElementById('searchResults');
+ const q=query.toLowerCase().trim();
+ if(!q){
+  resultsEl.innerHTML='<div class="search-empty"><div class="ic">🔍</div><p>Start typing to search products</p><p style="font-size:13px;margin-top:8px">Try "t-shirt", "tops", or browse our <a onclick="closeSearch();switchTab(\'catalog\')" style="color:#8FC1FF;cursor:pointer;text-decoration:underline">catalog</a></p></div>';
+  return;
+ }
+ const found=products.filter(p=>p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q));
+ if(!found.length){
+  resultsEl.innerHTML=`<div class="search-empty"><div class="ic">😔</div><p>No products found for "${query}"</p><p style="font-size:13px;margin-top:8px">Try a different search term or browse our <a onclick="closeSearch();switchTab(\'catalog\')" style="color:#8FC1FF;cursor:pointer;text-decoration:underline">catalog</a></p></div>`;
+  return;
+ }
+ resultsEl.innerHTML=found.map(p=>`
+   <div class="search-result-item" onclick="closeSearch();openProduct(${p.id})">
+     <div class="search-result-img"><img src="${p.img}" alt="${p.name}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%23EAF1FB%22 width=%22100%22 height=%22100%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2212%22 fill=%22%2364748B%22>${encodeURIComponent(p.name)}</text></svg>'"></div>
+     <div class="search-result-info"><div class="search-result-name">${p.name}</div><div class="search-result-cat">${p.cat}</div></div>
+     <div class="search-result-price">${fmt(p.price)}</div>
+   </div>`).join('');
+}
+
+const legalTexts={
+ privacy:{title:'Privacy Policy',updated:'Last updated: December 9, 2026',content:`<p>Welcome to wexchs ("we," "our," or "us"). We are committed to protecting your personal information and your right to privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or make a purchase.</p><h4>1. Information We Collect</h4><p>We may collect personal information that you voluntarily provide to us when you:</p><ul><li>Register on the website or create an account</li><li>Place an order or make a purchase</li><li>Subscribe to our newsletter</li><li>Contact our customer support</li><li>Participate in promotions or surveys</li></ul><p>This information may include: name, email address, phone number, shipping address, billing address, payment information, and any other information you choose to provide.</p><h4>2. How We Use Your Information</h4><p>We use the information we collect to:</p><ul><li>Process and fulfill your orders</li><li>Send order confirmations and shipping notifications</li><li>Respond to customer service requests</li><li>Send marketing communications (with your consent)</li><li>Improve our website and services</li><li>Comply with legal obligations</li></ul><h4>3. Sharing Your Information</h4><p>We do not sell, trade, or rent your personal information to third parties. We may share your information only with:</p><ul><li>Service providers who assist in operating our website and business</li><li>Payment processors to complete transactions</li><li>Shipping carriers to deliver your orders</li><li>Law enforcement when required by law</li></ul><h4>4. Data Security</h4><p>We implement appropriate technical and organizational security measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. However, no method of transmission over the Internet is 100% secure.</p><h4>5. Your Rights</h4><p>You have the right to:</p><ul><li>Access the personal information we hold about you</li><li>Request correction of inaccurate information</li><li>Request deletion of your personal information</li><li>Opt out of marketing communications</li><li>Withdraw consent at any time</li></ul><h4>6. Cookies</h4><p>We use cookies and similar tracking technologies to enhance your browsing experience. Please see our Cookie Policy for more details.</p><h4>7. Contact Us</h4><p>If you have questions about this Privacy Policy, please contact us at <a href="mailto:support@wexchs.ru">support@wexchs.ru</a> or by phone at +7 (800) 555-35-35.</p>`},
+ terms:{title:'Terms of Service',updated:'Last updated: December 9, 2026',content:`<p>These Terms of Service ("Terms") govern your use of the wexchs website and services. By accessing or using our website, you agree to be bound by these Terms.</p><h4>1. Acceptance of Terms</h4><p>By using our website, you confirm that you are at least 18 years old or have the consent of a parent or guardian. If you do not agree to these Terms, please do not use our services.</p><h4>2. Products and Pricing</h4><ul><li>All prices are listed in Russian Rubles (₽) and include VAT where applicable</li><li>We reserve the right to modify prices at any time without prior notice</li><li>Product images are for illustrative purposes and may differ slightly from the actual product</li><li>We reserve the right to limit quantities of any products we offer</li></ul><h4>3. Orders and Payment</h4><ul><li>All orders are subject to availability and confirmation</li><li>We accept credit/debit cards and cash on delivery</li><li>Payment must be received before items are shipped (except cash on delivery)</li><li>We reserve the right to refuse or cancel any order for any reason</li></ul><h4>4. Shipping and Delivery</h4><ul><li>Shipping times are estimates and not guaranteed</li><li>Risk of loss passes to you upon delivery to the carrier</li><li>You are responsible for providing accurate shipping information</li><li>Additional customs duties may apply for international orders</li></ul><h4>5. Returns and Refunds</h4><ul><li>Items may be returned within 14 days of delivery in original condition</li><li>Custom or personalized items are non-returnable</li><li>Refunds will be processed within 10 business days of receiving the return</li><li>Shipping costs are non-refundable unless the item is defective</li></ul><h4>6. Intellectual Property</h4><p>All content on this website, including text, graphics, logos, images, and software, is the property of wexchs and is protected by copyright and intellectual property laws.</p><h4>7. Limitation of Liability</h4><p>To the maximum extent permitted by law, wexchs shall not be liable for any indirect, incidental, special, or consequential damages arising from your use of our services.</p><h4>8. Governing Law</h4><p>These Terms shall be governed by and construed in accordance with the laws of the Russian Federation.</p><h4>9. Contact</h4><p>For questions about these Terms, contact us at <a href="mailto:support@wexchs.ru">support@wexchs.ru</a>.</p>`},
+ cookies:{title:'Cookie Policy',updated:'Last updated: December 9, 2026',content:`<p>This Cookie Policy explains how wexchs uses cookies and similar technologies when you visit our website.</p><h4>1. What Are Cookies?</h4><p>Cookies are small text files stored on your device when you visit a website. They help the website remember your preferences and improve your browsing experience.</p><h4>2. Types of Cookies We Use</h4><p><strong>Essential Cookies:</strong> Required for the website to function properly. These include cookies for:</p><ul><li>Shopping cart functionality</li><li>Session management</li><li>Security features</li></ul><p><strong>Functional Cookies:</strong> Remember your preferences such as:</p><ul><li>Language selection</li><li>Size guide preferences</li><li>Wishlist items</li></ul><p><strong>Analytics Cookies:</strong> Help us understand how visitors interact with our website by collecting anonymous information about:</p><ul><li>Pages visited</li><li>Time spent on site</li><li>Traffic sources</li></ul><h4>3. How Long Do Cookies Last?</h4><ul><li><strong>Session cookies:</strong> Deleted when you close your browser</li><li><strong>Persistent cookies:</strong> Remain on your device for a set period (typically 30 days to 2 years)</li></ul><h4>4. Managing Cookies</h4><p>You can control and manage cookies through your browser settings. Please note that disabling cookies may affect the functionality of our website.</p><p>Most browsers allow you to:</p><ul><li>View and delete existing cookies</li><li>Block third-party cookies</li><li>Block cookies from specific sites</li><li>Block all cookies</li><li>Delete all cookies when you close your browser</li></ul><h4>5. Third-Party Cookies</h4><p>We may use third-party services (such as analytics providers) that set their own cookies. These services have their own privacy policies governing the use of this information.</p><h4>6. Updates to This Policy</h4><p>We may update this Cookie Policy from time to time. Changes will be posted on this page with an updated revision date.</p><h4>7. Contact Us</h4><p>If you have questions about our use of cookies, please contact us at <a href="mailto:support@wexchs.ru">support@wexchs.ru</a>.</p>`}
+};
+
+function openLegal(type){
+ const data=legalTexts[type];if(!data)return;
+ document.getElementById('legalContent').innerHTML=`<h3>${data.title}</h3><div class="legal-content"><div class="updated">${data.updated}</div>${data.content}</div>`;
+ document.getElementById('legalModal').classList.add('active');document.body.style.overflow='hidden';
+ // Обновляем URL hash для возможности поделиться ссылкой
+ history.replaceState(null,'','#'+type);
+}
+function closeLegal(){
+ document.getElementById('legalModal').classList.remove('active');
+ document.body.style.overflow='';
+ // Убираем hash
+ if(window.location.hash.startsWith('#')){
+  history.replaceState(null,'',window.location.pathname+window.location.search);
+ }
+}
+document.getElementById('legalModal').addEventListener('click',function(e){if(e.target===this)closeLegal()});
+
+function toggleFaq(el){
+ const item=el.parentElement;
+ const wasActive=item.classList.contains('active');
+ // Закрываем все
+ document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('active'));
+ // Открываем текущий если был закрыт
+ if(!wasActive)item.classList.add('active');
+}
+
+function showCookieBanner(){
+ if(!storage.get('wexchs_cookies')){
+  document.getElementById('cookieBanner').classList.add('show');
+ }
+}
+function acceptCookies(){
+ storage.set('wexchs_cookies','accepted');
+ document.getElementById('cookieBanner').classList.remove('show');
+}
+function declineCookies(){
+ storage.set('wexchs_cookies','declined');
+ document.getElementById('cookieBanner').classList.remove('show');
+}
+
+function openMobileMenu(){
+ document.getElementById('mobileMenu').classList.add('active');
+ document.getElementById('burgerBtn').classList.add('active');
+ document.body.style.overflow='hidden';
+}
+function closeMobileMenu(){
+ document.getElementById('mobileMenu').classList.remove('active');
+ document.getElementById('burgerBtn').classList.remove('active');
+ document.body.style.overflow='';
+}
+document.getElementById('burgerBtn').addEventListener('click',function(){
+ if(this.classList.contains('active'))closeMobileMenu();
+ else openMobileMenu();
+});
+
+window.addEventListener('scroll',function(){
+ const btn=document.getElementById('scrollTopBtn');
+ if(window.scrollY>400){btn.classList.add('visible')}else{btn.classList.remove('visible')}
+});
+function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'})}
+
+// Toast с иконкой и кнопкой закрытия
+let toastTimer=null;
+function toast(icon,message){
+ const t=document.getElementById('toast');
+ t.innerHTML=`<span class="toast-icon">${icon}</span><span>${message}</span><button class="toast-close" onclick="closeToast()">✕</button>`;
+ t.classList.add('show');
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>t.classList.remove('show'),3000);
+}
+function toastWithUndo(icon,message){
+ const t=document.getElementById('toast');
+ t.innerHTML=`<span class="toast-icon">${icon}</span><span>${message}</span><button class="toast-close" onclick="undoRemove()" style="margin-left:8px;text-decoration:underline">Undo</button><button class="toast-close" onclick="closeToast()">✕</button>`;
+ t.classList.add('show');
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>t.classList.remove('show'),4000);
+}
+function closeToast(){
+ document.getElementById('toast').classList.remove('show');
+ clearTimeout(toastTimer);
+}
+
+function switchTab(name){
+ // Проверяем существование вкладки
+ const tab=document.getElementById(name+'Tab');
+ if(!tab){
+  // 404
+  document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+  document.getElementById('notFoundTab').classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  return;
+ }
+ 
+ document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
+ document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+ tab.classList.add('active');
+ 
+ if(name==='cart')renderCart();
+ if(name==='checkout')renderCheckoutSummary();
+ if(name==='wishlist')renderWishlist();
+ if(name==='home'||name==='catalog')setTimeout(observeCards,100);
+ 
+ window.scrollTo({top:0,behavior:'smooth'});
+ 
+ // Обновляем URL hash для возможности поделиться ссылкой (кроме модалок)
+ if(['home','catalog','about','lookbook','contact','faq','shipping','wishlist','cart','product','checkout','success'].includes(name)){
+  if(name==='home'){
+   history.replaceState(null,'',window.location.pathname+window.location.search);
+  }else{
+   history.replaceState(null,'','#'+name);
+  }
+ }
+}
+
+document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+document.querySelectorAll('.filter-btn').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('active'));
+ b.classList.add('active');curFilter=b.dataset.filter;renderCatalog(curFilter);
+}));
+
+document.getElementById('phone').addEventListener('input',function(e){
+ let v=e.target.value.replace(/\D/g,'');
+ if(v.length>0){if(v[0]==='7'||v[0]==='8')v=v.substring(1);let formatted='+7';if(v.length>0)formatted+=' ('+v.substring(0,3);if(v.length>=3)formatted+=') '+v.substring(3,6);if(v.length>=6)formatted+='-'+v.substring(6,8);if(v.length>=8)formatted+='-'+v.substring(8,10);e.target.value=formatted}
+});
+
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'){
+  closeSizeGuide();
+  closeLegal();
+  closeSearch();
+  closeMobileMenu();
+ }
+});
+
+// Обработка hash при загрузке (для прямых ссылок)
+window.addEventListener('load',function(){
+ const hash=window.location.hash.replace('#','');
+ if(hash&&['catalog','about','lookbook','contact','faq','shipping','wishlist','cart','checkout','success','privacy','terms','cookies'].includes(hash)){
+  if(['privacy','terms','cookies'].includes(hash)){
+   openLegal(hash);
+  }else{
+   switchTab(hash);
+  }
+ }
+});
+
+// Глобальный обработчик ошибок изображений
+document.addEventListener('error',function(e){
+ if(e.target.tagName==='IMG'&&!e.target.dataset.fallback){
+  e.target.dataset.fallback='true';
+  const name=e.target.alt||'Product';
+  e.target.src='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect fill="%23EAF1FB" width="400" height="400"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="20" fill="%2364748B">'+encodeURIComponent(name)+'</text></svg>';
+ }
+},true);
+
+loadCart();
+renderTop();
+renderCatalog('all');
+badge();
+wishlistBadge();
+showCookieBanner();
+</script>
+</body>
+</html>
