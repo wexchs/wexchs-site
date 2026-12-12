@@ -393,7 +393,6 @@ header{position:sticky;top:16px;z-index:100;padding:0 24px}
 .empty h3{font-family:'Blocky',sans-serif;font-weight:400;font-size:24px;margin-bottom:10px}
 .empty p{color:rgba(255,255,255,.6);margin-bottom:28px}
 
-/* Toast с иконкой и кнопкой закрытия */
 #toast{
   position:fixed;bottom:100px;left:50%;transform:translate(-50%,80px);
   z-index:200;padding:14px 20px 14px 24px;border-radius:100px;
@@ -489,7 +488,6 @@ header{position:sticky;top:16px;z-index:100;padding:0 24px}
 .not-found h2{font-family:'Blocky',sans-serif;font-size:clamp(28px,4vw,40px);margin-bottom:16px}
 .not-found p{color:rgba(255,255,255,.7);margin-bottom:32px;max-width:500px;margin-inline:auto}
 
-/* Секции с визуальным разделением */
 .content-section{
   padding:48px;
   border-radius:32px;
@@ -593,8 +591,8 @@ footer{margin-top:120px;padding:60px 0 30px;border-top:1px solid rgba(255,255,25
   .form-row{grid-template-columns:1fr}
   .footer-grid{grid-template-columns:1fr}
   .footer-bottom{flex-direction:column;text-align:center}
-  .    .modal{padding:24px}
-    .values-grid{grid-template-columns:1fr}
+  .modal{padding:24px}
+  .values-grid{grid-template-columns:1fr}
 }
 
 /* ===== MOBILE POLISH (wexchs) ===== */
@@ -632,6 +630,33 @@ footer{margin-top:120px;padding:60px 0 30px;border-top:1px solid rgba(255,255,25
   .summary-row span:last-child{white-space:nowrap;text-align:right;padding-left:12px}
   .summary .row.total,.summary-row.total{font-size:18px}
   .cart-wrap{gap:20px}
+}
+
+/* ===== MOBILE HEADER + CHECKOUT FIX ===== */
+@media(max-width:768px){
+  .container{padding:0 14px}
+  header{top:8px;padding:0 10px}
+
+  .header-inner{
+    display:flex;flex-wrap:nowrap;
+    justify-content:space-between;align-items:center;
+    gap:8px;padding:8px 12px;border-radius:24px;
+  }
+  .logo{font-size:22px;flex-shrink:0}
+  .header-right{gap:6px}
+  .icon-btn{width:38px;height:38px}
+  .icon-btn svg{width:16px;height:16px}
+  .burger{width:38px;height:38px}
+  .cart-btn{padding:10px 14px;font-size:12px}
+
+  .checkout-page{grid-template-columns:1fr;gap:24px}
+  .checkout-form{width:100%;padding:22px}
+  .order-summary{position:static}
+}
+
+@media(max-width:480px){
+  .cart-btn{padding:10px;border-radius:50%;font-size:0}
+  .cart-btn .badge-dot{font-size:10px}
 }
 </style>
 </head>
@@ -1111,7 +1136,6 @@ let lastRemovedItem=null;
 let contactCooldown=false;
 const fmt=n=>n.toLocaleString('ru-RU')+' ₽';
 
-// Safe localStorage
 const storage={
  get(key){try{return localStorage.getItem(key)}catch(e){return null}},
  set(key,val){try{localStorage.setItem(key,val)}catch(e){}},
@@ -1185,7 +1209,6 @@ function staggerCards(){
  cards.forEach((card,i)=>{setTimeout(()=>card.classList.add('visible'),i*80)});
 }
 
-// Intersection Observer для stagger при скролле
 const observer=new IntersectionObserver((entries)=>{
  entries.forEach(entry=>{
   if(entry.isIntersecting){
@@ -1289,7 +1312,6 @@ function addFromProduct(){
 }
 
 function goBack(){
- // Всегда возвращаем в каталог, чтобы не ломать навигацию
  switchTab('catalog');
 }
 
@@ -1303,10 +1325,8 @@ function rm(id,size){
  const item=cart.find(x=>x.id===id&&x.size===size);
  if(!item)return;
  
- // Сохраняем для undo
  lastRemovedItem={...item,index:cart.findIndex(x=>x.id===id&&x.size===size)};
  
- // Анимация удаления
  const el=document.querySelector(`.ci[data-id="${id}"][data-size="${size}"]`);
  if(el){
   el.classList.add('removing');
@@ -1451,7 +1471,7 @@ function validateForm(){
 async function submitOrder(e){
  e.preventDefault();
  const btn=document.getElementById('checkoutSubmitBtn');
- if(btn.disabled)return; // защита от двойного клика
+ if(btn.disabled)return;
  
  if(!validateForm()){toast('⚠️','Please fill in all required fields');return}
  if(!cart.length){toast('⚠️','Your cart is empty');return}
@@ -1461,7 +1481,6 @@ async function submitOrder(e){
  
  const orderNum='#WX-'+Math.floor(100000+Math.random()*900000);
  
- // Имитация задержки обработки
  await new Promise(r=>setTimeout(r,800));
  
  document.getElementById('orderNumber').textContent=orderNum;
@@ -1492,7 +1511,6 @@ function handleContact(e){
   toast('✓','Message sent successfully');
  },600);
  
- // Разблокировка через 30 секунд
  setTimeout(()=>{
   contactCooldown=false;
  },30000);
@@ -1551,13 +1569,11 @@ function openLegal(type){
  const data=legalTexts[type];if(!data)return;
  document.getElementById('legalContent').innerHTML=`<h3>${data.title}</h3><div class="legal-content"><div class="updated">${data.updated}</div>${data.content}</div>`;
  document.getElementById('legalModal').classList.add('active');document.body.style.overflow='hidden';
- // Обновляем URL hash для возможности поделиться ссылкой
  history.replaceState(null,'','#'+type);
 }
 function closeLegal(){
  document.getElementById('legalModal').classList.remove('active');
  document.body.style.overflow='';
- // Убираем hash
  if(window.location.hash.startsWith('#')){
   history.replaceState(null,'',window.location.pathname+window.location.search);
  }
@@ -1567,9 +1583,7 @@ document.getElementById('legalModal').addEventListener('click',function(e){if(e.
 function toggleFaq(el){
  const item=el.parentElement;
  const wasActive=item.classList.contains('active');
- // Закрываем все
  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('active'));
- // Открываем текущий если был закрыт
  if(!wasActive)item.classList.add('active');
 }
 
@@ -1608,7 +1622,6 @@ window.addEventListener('scroll',function(){
 });
 function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'})}
 
-// Toast с иконкой и кнопкой закрытия
 let toastTimer=null;
 function toast(icon,message){
  const t=document.getElementById('toast');
@@ -1630,10 +1643,8 @@ function closeToast(){
 }
 
 function switchTab(name){
- // Проверяем существование вкладки
  const tab=document.getElementById(name+'Tab');
  if(!tab){
-  // 404
   document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
   document.getElementById('notFoundTab').classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
@@ -1651,7 +1662,6 @@ function switchTab(name){
  
  window.scrollTo({top:0,behavior:'smooth'});
  
- // Обновляем URL hash для возможности поделиться ссылкой (кроме модалок)
  if(['home','catalog','about','lookbook','contact','faq','shipping','wishlist','cart','product','checkout','success'].includes(name)){
   if(name==='home'){
    history.replaceState(null,'',window.location.pathname+window.location.search);
@@ -1681,7 +1691,6 @@ document.addEventListener('keydown',function(e){
  }
 });
 
-// Обработка hash при загрузке (для прямых ссылок)
 window.addEventListener('load',function(){
  const hash=window.location.hash.replace('#','');
  if(hash&&['catalog','about','lookbook','contact','faq','shipping','wishlist','cart','checkout','success','privacy','terms','cookies'].includes(hash)){
@@ -1693,7 +1702,6 @@ window.addEventListener('load',function(){
  }
 });
 
-// Глобальный обработчик ошибок изображений
 document.addEventListener('error',function(e){
  if(e.target.tagName==='IMG'&&!e.target.dataset.fallback){
   e.target.dataset.fallback='true';
