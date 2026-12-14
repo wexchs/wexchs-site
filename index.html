@@ -183,6 +183,11 @@ footer{background:rgba(0,0,0,.3);border-top:1px solid rgba(160,196,255,.1);paddi
   <div class="nav-left">
     <button class="nav-btn active" onclick="showSection('top',this)">TOP</button>
     <button class="nav-btn" onclick="showSection('catalog',this)">CATALOG</button>
+    <button class="nav-btn" onclick="showSection('about',this)">ABOUT</button>
+    <button class="nav-btn" onclick="showSection('lookbook',this)">LOOKBOOK</button>
+    <button class="nav-btn" onclick="showSection('contact',this)">CONTACT</button>
+    <button class="nav-btn" onclick="showSection('faq',this)">FAQ</button>
+    <button class="nav-btn" onclick="showSection('shipping',this)">SHIPPING</button>
   </div>
   <div class="nav-logo">wexchs</div>
   <div class="nav-right">
@@ -313,7 +318,7 @@ footer{background:rgba(0,0,0,.3);border-top:1px solid rgba(160,196,255,.1);paddi
   </div>
   <div class="shipping-card" style="max-width:900px;margin:0 auto 40px">
     <h4>Shipping Costs</h4>
-    <p>Delivery cost is calculated automatically based on your address and chosen method. Enter your city and postal code at checkout and click "Calculate Delivery" to see exact prices via Почта России widget.</p>
+    <p>Delivery cost is calculated automatically based on your address and chosen method. Enter your city and postal code at checkout and select a delivery method to see exact prices via Почта России widget.</p>
   </div>
   <div class="returns-box">
     <h3>Returns Policy</h3>
@@ -378,7 +383,7 @@ footer{background:rgba(0,0,0,.3);border-top:1px solid rgba(160,196,255,.1);paddi
           <span class="delivery-price" id="price-pochta_courier">—</span></label>
       </div>
       <div id="pochtaCourierWrap" class="widget-wrap">
-        <div id="courier-widget" style="height:360px"></div>
+        <div id="ecom-widget-courier" style="height:440px"></div>
       </div>
     </div>
     <div class="form-section">
@@ -397,8 +402,7 @@ footer{background:rgba(0,0,0,.3);border-top:1px solid rgba(160,196,255,.1);paddi
       <label for="agreeTerms">I agree to the <a href="#" onclick="event.preventDefault()">Privacy Policy</a> and <a href="#" onclick="event.preventDefault()">Terms of Service</a> *</label>
     </div>
     <div class="btn-row">
-      <button class="btn" onclick="calculateDelivery()">Calculate Delivery</button>
-      <button class="btn btn-primary" id="placeOrderBtn" onclick="submitOrder()" disabled>Place Order</button>
+      <button class="btn btn-primary" id="placeOrderBtn" onclick="submitOrder()" disabled style="flex:1">Place Order</button>
     </div>
     <div class="summary" id="orderSummary">
       <div class="summary-row"><span>Subtotal</span><span id="sumSubtotal">0 ₽</span></div>
@@ -527,6 +531,14 @@ let cart = [];
 let wishlist = [];
 let promoApplied = false;
 let promoDiscount = 0;
+
+if(window.location.search.includes('success=1')){
+  const lastOrder = localStorage.getItem('lastOrderId') || '000000';
+  document.getElementById('successOrderId').textContent = '#WX-' + lastOrder;
+  openModal('successModal');
+  cart = [];
+  updateCartCount();
+}
 
 function showSection(section, btn){
   document.querySelectorAll('section').forEach(s => { if(s.id && s.id.startsWith('section-')) s.style.display = 'none'; });
@@ -669,7 +681,8 @@ function removePromo(){
   renderSummary();
 }
 
-const POCHTA_WIDGET_ID = 64274;
+const POCHTA_OFFICE_ID = 64274;
+const POCHTA_COURIER_ID = 64275;
 let pOfficeLoaded = false, pCourierLoaded = false, pActiveType = null;
 
 function loadPochtaOffice(){
@@ -681,7 +694,7 @@ function loadPochtaOffice(){
   s.src = 'https://widget.pochta.ru/map/widget/widget.js';
   s.onload = () => {
     if(typeof ecomStartWidget === 'function')
-      ecomStartWidget({id:POCHTA_WIDGET_ID,containerId:'ecom-widget',weight:300,
+      ecomStartWidget({id:POCHTA_OFFICE_ID,containerId:'ecom-widget',weight:300,
         sumoc:Math.round(cartSubtotal()*100),startZip:'430017',callbackFunction:pochtaCallback});
     pOfficeLoaded = true;
   };
@@ -697,7 +710,7 @@ function loadPochtaCourier(){
   s.src = 'https://widget.pochta.ru/courier/widget/widget.js';
   s.onload = () => {
     if(typeof courierStartWidget === 'function')
-      courierStartWidget({id:POCHTA_WIDGET_ID,containerId:'courier-widget',weight:300,
+      courierStartWidget({id:POCHTA_COURIER_ID,containerId:'ecom-widget-courier',weight:300,
         sumoc:Math.round(cartSubtotal()*100),callbackFunction:pochtaCallback});
     pCourierLoaded = true;
   };
@@ -737,12 +750,6 @@ function selectDelivery(method, price){
   window._deliveryMethod = method;
   renderSummary();
   document.getElementById('placeOrderBtn').disabled = !price || !document.getElementById('agreeTerms').checked;
-}
-
-function calculateDelivery(){
-  const zip = document.getElementById('zip').value.trim();
-  if(!/^\d{6}$/.test(zip)){ toast('⚠️ Введите корректный индекс'); return; }
-  toast('✓ Индекс принят — выберите способ доставки');
 }
 
 function renderSummary(){
@@ -796,6 +803,7 @@ async function submitOrder(){
   const discount = promoApplied ? Math.round(subtotal * promoDiscount) : 0;
   const total = subtotal + price - discount;
   const orderId = 'WX-' + Date.now().toString().slice(-6);
+  localStorage.setItem('lastOrderId', orderId);
 
   try {
     const res = await fetch('https://api.wexchs.ru/', {
