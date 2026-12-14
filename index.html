@@ -4,95 +4,128 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>wexchs — Designer Streetwear · Collection 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
-body{background:linear-gradient(135deg,#0a1628 0%,#1a3a6c 50%,#0a1628 100%);min-height:100vh;color:#fff;overflow-x:hidden}
+body{background:linear-gradient(135deg,#0a1628 0%,#1a3a6c 50%,#0a1628 100%);min-height:100vh;color:#fff;overflow-x:hidden;position:relative}
 a{color:inherit;text-decoration:none}
-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,22,40,.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(160,196,255,.15);padding:15px 40px;display:flex;align-items:center;justify-content:space-between}
-.nav-left{display:flex;gap:20px}
-.nav-btn{background:rgba(160,196,255,.15);border:1px solid rgba(160,196,255,.3);color:#fff;padding:10px 24px;border-radius:20px;cursor:pointer;font-size:13px;font-weight:600;letter-spacing:1px;transition:all .2s}
-.nav-btn:hover,.nav-btn.active{background:rgba(160,196,255,.3)}
-.nav-logo{font-size:22px;font-weight:900;letter-spacing:4px;color:#a0c4ff;text-shadow:0 0 20px rgba(160,196,255,.5)}
-.nav-right{display:flex;gap:12px;align-items:center}
-.icon-btn{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:all .2s;position:relative}
-.icon-btn:hover{background:rgba(255,255,255,.15)}
-.cart-count{position:absolute;top:-5px;right:-5px;background:#a0c4ff;color:#0a1628;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
-.hero{min-height:100vh;display:flex;align-items:center;padding:120px 60px 60px;position:relative;overflow:hidden}
-.hero::before{content:'WEXCHS';position:absolute;font-size:350px;font-weight:900;color:rgba(160,196,255,.04);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:0;letter-spacing:10px}
-.hero-content{flex:1;z-index:1;max-width:600px}
-.hero-title{font-size:68px;font-weight:900;line-height:1.05;margin-bottom:25px;letter-spacing:-2px}
-.hero-title span{color:#a0c4ff;text-shadow:0 0 30px rgba(160,196,255,.5)}
-.hero-subtitle{font-size:17px;line-height:1.6;color:rgba(255,255,255,.7);margin-bottom:35px}
-.hero-btn{background:linear-gradient(135deg,#a0c4ff 0%,#6a9fff 100%);color:#0a1628;border:none;padding:16px 36px;border-radius:28px;font-size:14px;font-weight:700;cursor:pointer;letter-spacing:2px;transition:all .3s}
-.hero-btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(160,196,255,.4)}
-.hero-image{flex:1;display:flex;justify-content:center;align-items:center;z-index:1}
-.product-card{background:rgba(255,255,255,.06);backdrop-filter:blur(20px);border:1px solid rgba(160,196,255,.25);border-radius:28px;padding:25px;position:relative;max-width:380px}
-.product-img{width:100%;height:auto;border-radius:18px;margin-bottom:15px}
-.product-tag{position:absolute;background:rgba(160,196,255,.9);color:#0a1628;padding:6px 14px;border-radius:18px;font-size:11px;font-weight:700;top:-8px;right:15px}
-.product-tag2{position:absolute;background:rgba(160,196,255,.9);color:#0a1628;padding:6px 14px;border-radius:18px;font-size:11px;font-weight:700;bottom:-8px;right:15px}
-.product-card-title{font-size:17px;font-weight:700;margin-bottom:4px}
-.product-card-sub{color:rgba(255,255,255,.6);font-size:13px}
-section{padding:80px 60px;max-width:1400px;margin:0 auto}
-.section-title{font-size:42px;font-weight:900;text-align:center;margin-bottom:15px;letter-spacing:2px}
-.section-subtitle{text-align:center;color:rgba(255,255,255,.6);margin-bottom:50px;font-size:15px}
-.catalog-filters{display:flex;justify-content:center;gap:15px;margin-bottom:40px}
-.filter-btn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;padding:10px 24px;border-radius:20px;cursor:pointer;font-size:13px;font-weight:600;transition:all .2s}
-.filter-btn:hover,.filter-btn.active{background:rgba(160,196,255,.2);border-color:rgba(160,196,255,.4)}
-.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:25px}
-.product-item{background:rgba(255,255,255,.06);backdrop-filter:blur(20px);border:1px solid rgba(160,196,255,.15);border-radius:22px;padding:20px;transition:all .3s;cursor:pointer}
-.product-item:hover{transform:translateY(-5px);border-color:rgba(160,196,255,.4);box-shadow:0 15px 40px rgba(160,196,255,.15)}
-.product-item-img{width:100%;height:240px;object-fit:cover;border-radius:14px;margin-bottom:12px;background:rgba(255,255,255,.05)}
+.pixel{font-family:'Press Start 2P',monospace}
+
+/* NAV — pill bar как на первом скрине */
+nav{position:fixed;top:18px;left:18px;right:18px;z-index:1000;background:rgba(16,38,74,.55);backdrop-filter:blur(18px);border:1px solid rgba(160,196,255,.25);border-radius:40px;padding:10px 18px;display:flex;align-items:center;justify-content:space-between}
+.nav-left{display:flex;gap:8px}
+.nav-btn{background:transparent;border:1px solid transparent;color:rgba(255,255,255,.85);padding:10px 22px;border-radius:24px;cursor:pointer;font-size:12px;font-weight:700;letter-spacing:1px;transition:all .2s}
+.nav-btn:hover{color:#fff}
+.nav-btn.active{background:#fff;color:#0a1628}
+.nav-logo{font-family:'Press Start 2P',monospace;font-size:18px;letter-spacing:2px;color:#fff;text-shadow:0 0 14px rgba(160,196,255,.7)}
+.nav-right{display:flex;gap:10px;align-items:center}
+.icon-btn{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:all .2s;position:relative}
+.icon-btn:hover{background:rgba(255,255,255,.22)}
+.icon-btn.cart-pill{width:auto;padding:0 18px;gap:8px;border-radius:24px;font-weight:700;font-size:12px}
+.cart-count{position:absolute;top:-6px;right:-6px;background:#a0c4ff;color:#0a1628;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+
+/* BOKEH spheres */
+.bokeh{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(180,210,255,.35),rgba(120,160,220,.05) 60%,transparent 70%);filter:blur(2px);pointer-events:none;z-index:0}
+.b1{width:340px;height:340px;top:-60px;right:-40px}
+.b2{width:220px;height:220px;bottom:120px;right:60px}
+.b3{width:160px;height:160px;bottom:-30px;left:-30px}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:140px 70px 60px;position:relative;overflow:hidden;z-index:1}
+.hero::before{content:'WEXCHS';position:absolute;font-family:'Press Start 2P',monospace;font-size:200px;font-weight:900;color:rgba(160,196,255,.05);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:0;white-space:nowrap}
+.hero-content{flex:1;z-index:1;max-width:620px}
+.hero-title{font-family:'Press Start 2P',monospace;font-size:40px;line-height:1.35;margin-bottom:28px;letter-spacing:1px}
+.hero-title span{color:#a0c4ff;text-shadow:0 0 18px rgba(160,196,255,.6)}
+.hero-subtitle{font-size:16px;line-height:1.6;color:rgba(255,255,255,.75);margin-bottom:38px;max-width:480px}
+.hero-btn{background:#fff;color:#0a1628;border:none;padding:16px 30px;border-radius:30px;font-size:13px;font-weight:700;letter-spacing:1px;cursor:pointer;display:inline-flex;align-items:center;gap:10px;transition:all .3s}
+.hero-btn::after{content:'';width:9px;height:9px;border-radius:50%;background:#1a3a6c}
+.hero-btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(255,255,255,.25)}
+.hero-image{flex:1;display:flex;justify-content:center;align-items:center;z-index:1;position:relative}
+.product-card{background:#fff;border:3px solid #2f6bff;border-radius:28px;padding:18px;position:relative;max-width:380px;box-shadow:0 0 40px rgba(47,107,255,.5)}
+.product-img{width:100%;height:auto;border-radius:18px;display:block}
+.product-tag{position:absolute;background:rgba(16,38,74,.92);color:#fff;padding:8px 16px;border-radius:16px;font-size:11px;font-weight:700;top:-14px;right:18px;text-align:center;line-height:1.5}
+.product-tag b{color:#a0c4ff;font-size:13px}
+.product-tag2{position:absolute;background:rgba(16,38,74,.92);color:#fff;padding:8px 16px;border-radius:16px;font-size:11px;font-weight:700;bottom:-14px;right:18px;text-align:center;line-height:1.5}
+
+/* SECTIONS */
+section{padding:80px 70px;max-width:1400px;margin:0 auto;position:relative;z-index:1}
+.section-title{font-family:'Press Start 2P',monospace;font-size:34px;text-align:center;margin-bottom:14px;letter-spacing:2px}
+.section-subtitle{text-align:center;color:rgba(255,255,255,.6);margin-bottom:50px;font-size:14px}
+
+/* CATALOG */
+.catalog-filters{display:flex;justify-content:center;gap:12px;margin-bottom:40px}
+.filter-btn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;padding:10px 24px;border-radius:24px;cursor:pointer;font-size:12px;font-weight:700;transition:all .2s}
+.filter-btn:hover,.filter-btn.active{background:rgba(160,196,255,.2);border-color:rgba(160,196,255,.45)}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:25px;max-width:900px;margin:0 auto}
+.product-item{background:rgba(255,255,255,.06);backdrop-filter:blur(20px);border:1px solid rgba(160,196,255,.18);border-radius:22px;padding:18px;transition:all .3s}
+.product-item:hover{transform:translateY(-5px);border-color:rgba(160,196,255,.45);box-shadow:0 15px 40px rgba(160,196,255,.15)}
+.product-item-img{width:100%;height:240px;object-fit:cover;border-radius:14px;margin-bottom:14px;background:rgba(255,255,255,.05)}
 .product-item-name{font-size:16px;font-weight:700;margin-bottom:6px}
-.product-item-price{color:#a0c4ff;font-size:18px;font-weight:700;margin-bottom:12px}
-.add-to-cart{width:100%;background:rgba(160,196,255,.15);border:1px solid rgba(160,196,255,.3);color:#fff;padding:11px;border-radius:12px;cursor:pointer;font-weight:600;font-size:13px;transition:all .2s}
+.product-item-price{color:#a0c4ff;font-size:18px;font-weight:700;margin-bottom:14px}
+.add-to-cart{width:100%;background:rgba(160,196,255,.15);border:1px solid rgba(160,196,255,.3);color:#fff;padding:12px;border-radius:12px;cursor:pointer;font-weight:700;font-size:12px;letter-spacing:1px;transition:all .2s}
 .add-to-cart:hover{background:rgba(160,196,255,.3)}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-bottom:60px}
-.about-text h3{font-size:28px;margin-bottom:20px;color:#a0c4ff}
-.about-text p{color:rgba(255,255,255,.75);line-height:1.7;margin-bottom:15px}
-.about-features{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin-top:50px}
-.feature{background:rgba(255,255,255,.06);border:1px solid rgba(160,196,255,.15);border-radius:20px;padding:30px;text-align:center}
-.feature-icon{font-size:36px;margin-bottom:15px}
-.feature h4{font-size:18px;margin-bottom:10px;color:#a0c4ff}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-bottom:50px}
+.about-text h3{font-size:26px;margin-bottom:18px;color:#a0c4ff}
+.about-text p{color:rgba(255,255,255,.75);line-height:1.7;margin-bottom:14px;font-size:15px}
+.about-features{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.feature{background:rgba(255,255,255,.06);border:1px solid rgba(160,196,255,.18);border-radius:20px;padding:28px;text-align:center}
+.feature-icon{font-size:34px;margin-bottom:14px}
+.feature h4{font-size:17px;margin-bottom:10px;color:#a0c4ff}
 .feature p{color:rgba(255,255,255,.7);font-size:14px;line-height:1.6}
+
+/* LOOKBOOK */
 .lookbook-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
-.lookbook-item{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/4;cursor:pointer}
+.lookbook-item{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/4}
 .lookbook-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .lookbook-item:hover img{transform:scale(1.05)}
 .lookbook-overlay{position:absolute;bottom:0;left:0;right:0;padding:20px;background:linear-gradient(transparent,rgba(0,0,0,.8))}
-.lookbook-overlay h4{font-size:18px;margin-bottom:4px}
+.lookbook-overlay h4{font-size:17px;margin-bottom:4px}
 .lookbook-overlay p{font-size:13px;color:rgba(255,255,255,.7)}
+
+/* CONTACT */
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-.contact-info{display:flex;flex-direction:column;gap:20px}
-.contact-item{background:rgba(255,255,255,.06);border:1px solid rgba(160,196,255,.15);border-radius:16px;padding:20px}
-.contact-item h4{color:#a0c4ff;font-size:13px;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.contact-info{display:flex;flex-direction:column;gap:16px}
+.contact-item{background:rgba(255,255,255,.06);border:1px solid rgba(160,196,255,.18);border-radius:16px;padding:18px}
+.contact-item h4{color:#a0c4ff;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
 .contact-item p,.contact-item a{font-size:15px}
-.contact-form{display:flex;flex-direction:column;gap:15px}
+.contact-form{display:flex;flex-direction:column;gap:14px}
 .contact-form input,.contact-form textarea{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:14px;color:#fff;font-size:14px;outline:none;font-family:inherit}
 .contact-form input:focus,.contact-form textarea:focus{border-color:#a0c4ff}
 .contact-form textarea{min-height:120px;resize:vertical}
 .contact-form button{background:linear-gradient(135deg,#a0c4ff 0%,#6a9fff 100%);color:#0a1628;border:none;padding:14px;border-radius:12px;font-weight:700;cursor:pointer;font-size:14px}
+
+/* FAQ */
 .faq-list{max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
-.faq-item{background:rgba(255,255,255,.06);border:1px solid rgba(160,196,255,.15);border-radius:14px;overflow:hidden}
-.faq-question{padding:18px 22px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:15px}
+.faq-item{background:rgba(255,255,255,.06);border:1px solid rgba(160,196,255,.18);border-radius:14px;overflow:hidden}
+.faq-question{padding:18px 22px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:15px}
 .faq-question::after{content:'▼';font-size:12px;transition:transform .3s}
 .faq-item.active .faq-question::after{transform:rotate(180deg)}
 .faq-answer{max-height:0;overflow:hidden;transition:max-height .3s;padding:0 22px;color:rgba(255,255,255,.7);font-size:14px;line-height:1.6}
-.faq-item.active .faq-answer{max-height:200px;padding:0 22px 18px}
-.shipping-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px;margin-bottom:40px}
-.shipping-card{background:rgba(255,255,255,.06);border:1px solid rgba(160,196,255,.15);border-radius:18px;padding:25px}
+.faq-item.active .faq-answer{max-height:240px;padding:0 22px 18px}
+
+/* SHIPPING */
+.shipping-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin-bottom:36px}
+.shipping-card{background:rgba(255,255,255,.06);border:1px solid rgba(160,196,255,.18);border-radius:18px;padding:24px}
 .shipping-card h4{color:#a0c4ff;margin-bottom:10px;font-size:16px}
 .shipping-card p{color:rgba(255,255,255,.7);font-size:14px;line-height:1.6;margin-bottom:8px}
-.returns-box{background:rgba(255,255,255,.06);border:1px solid rgba(160,196,255,.15);border-radius:18px;padding:30px;max-width:900px;margin:0 auto}
-.returns-box h3{color:#a0c4ff;margin-bottom:15px}
-.returns-box ul{color:rgba(255,255,255,.7);padding-left:20px;font-size:14px;line-height:1.8}
-.checkout-section{padding:100px 60px 80px;max-width:900px;margin:0 auto}
-.checkout-box{background:rgba(255,255,255,.06);backdrop-filter:blur(20px);border:1px solid rgba(160,196,255,.2);border-radius:28px;padding:40px}
-.form-section{margin-bottom:30px}
-.form-section-title{font-size:18px;font-weight:700;margin-bottom:18px;color:#a0c4ff;letter-spacing:1px}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:15px}
+.returns-box{background:rgba(255,255,255,.06);border:1px solid rgba(160,196,255,.18);border-radius:18px;padding:28px;max-width:900px;margin:0 auto}
+.returns-box h3{color:#a0c4ff;margin-bottom:14px}
+.returns-box ul,.returns-box ol{color:rgba(255,255,255,.7);padding-left:20px;font-size:14px;line-height:1.8}
+.returns-box a{color:#a0c4ff}
+
+/* CHECKOUT */
+.checkout-section{padding:120px 70px 80px;max-width:900px;margin:0 auto}
+.checkout-box{background:rgba(255,255,255,.06);backdrop-filter:blur(20px);border:1px solid rgba(160,196,255,.22);border-radius:28px;padding:40px}
+.form-section{margin-bottom:28px}
+.form-section-title{font-size:17px;font-weight:700;margin-bottom:16px;color:#a0c4ff;letter-spacing:1px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:14px}
 .form-row.single{grid-template-columns:1fr}
 .form-group{display:flex;flex-direction:column}
-.form-group label{font-size:11px;color:#a0c4ff;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px;font-weight:600}
+.form-group label{font-size:11px;color:#a0c4ff;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px;font-weight:700}
 .form-group input{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:13px 15px;color:#fff;font-size:14px;outline:none;transition:border .2s}
 .form-group input:focus{border-color:#a0c4ff}
 .form-group input::placeholder{color:rgba(255,255,255,.35)}
@@ -105,37 +138,38 @@ section{padding:80px 60px;max-width:1400px;margin:0 auto}
 .radio-option input[type="radio"]{width:18px;height:18px;accent-color:#a0c4ff;cursor:pointer}
 .radio-option label{flex:1;cursor:pointer;display:flex;flex-direction:column;gap:3px}
 .radio-option label strong{font-size:15px}
-.delivery-price{color:#a0c4ff;font-weight:600;font-size:14px}
+.delivery-price{color:#a0c4ff;font-weight:700;font-size:14px}
 .delivery-days{color:rgba(255,255,255,.55);font-size:12px}
-.delivery-na{color:#ff6b6b;font-size:12px}
 .widget-wrap{display:none;margin-top:12px;border-radius:16px;overflow:hidden;border:1px solid rgba(160,196,255,.3);background:#fff}
 .widget-wrap.active{display:block}
-.promo-row{display:flex;gap:10px;margin-bottom:20px}
+.promo-row{display:flex;gap:10px;margin-bottom:18px}
 .promo-row input{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:12px 15px;color:#fff;font-size:14px;outline:none}
-.promo-row button{background:rgba(160,196,255,.2);border:1px solid rgba(160,196,255,.3);color:#fff;padding:0 20px;border-radius:12px;cursor:pointer;font-weight:600}
+.promo-row button{background:rgba(160,196,255,.2);border:1px solid rgba(160,196,255,.3);color:#fff;padding:0 20px;border-radius:12px;cursor:pointer;font-weight:700}
 .promo-applied{background:rgba(160,196,255,.1);border:1px solid rgba(160,196,255,.3);border-radius:12px;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;font-size:14px}
 .promo-applied button{background:none;border:none;color:#ff6b6b;cursor:pointer;font-size:13px}
-.checkbox-row{display:flex;align-items:flex-start;gap:10px;margin:20px 0;font-size:13px;color:rgba(255,255,255,.75)}
+.checkbox-row{display:flex;align-items:flex-start;gap:10px;margin:18px 0;font-size:13px;color:rgba(255,255,255,.75)}
 .checkbox-row input{margin-top:3px;accent-color:#a0c4ff}
 .checkbox-row a{color:#a0c4ff;text-decoration:underline}
-.btn-row{display:flex;gap:12px;margin-top:25px}
-.btn{flex:1;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;padding:15px;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s}
+.btn-row{display:flex;gap:12px;margin-top:24px}
+.btn{flex:1;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;padding:15px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s}
 .btn:hover{background:rgba(255,255,255,.18)}
 .btn-primary{background:linear-gradient(135deg,#a0c4ff 0%,#6a9fff 100%);color:#0a1628;border:none}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(160,196,255,.3)}
 .btn-primary:disabled{opacity:.5;cursor:not-allowed;transform:none}
-.summary{background:rgba(255,255,255,.05);border-radius:16px;padding:20px;margin-top:25px}
+.summary{background:rgba(255,255,255,.05);border-radius:16px;padding:20px;margin-top:24px}
 .summary-row{display:flex;justify-content:space-between;padding:8px 0;font-size:14px}
 .summary-row.total{border-top:1px solid rgba(255,255,255,.12);padding-top:14px;margin-top:10px;font-size:18px;font-weight:700}
+
+/* MODALS */
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(10px);z-index:2000;align-items:center;justify-content:center;padding:20px}
 .modal.active{display:flex}
 .modal-content{background:linear-gradient(135deg,#1a3a6c 0%,#0a1628 100%);border:1px solid rgba(160,196,255,.25);border-radius:26px;padding:35px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
 .modal-close{position:absolute;top:18px;right:18px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);border:none;color:#fff;cursor:pointer;font-size:18px}
-.modal-title{font-size:28px;font-weight:900;margin-bottom:25px;text-align:center}
+.modal-title{font-family:'Press Start 2P',monospace;font-size:20px;margin-bottom:25px;text-align:center}
 .cart-item{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}
 .cart-item:last-child{border-bottom:none}
 .cart-item-info{flex:1}
-.cart-item-name{font-weight:600;margin-bottom:4px;font-size:14px}
+.cart-item-name{font-weight:700;margin-bottom:4px;font-size:14px}
 .cart-item-price{color:#a0c4ff;font-size:13px}
 .cart-item-qty{display:flex;align-items:center;gap:8px}
 .cart-item-qty button{background:rgba(255,255,255,.15);border:none;color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:14px}
@@ -152,7 +186,7 @@ section{padding:80px 60px;max-width:1400px;margin:0 auto}
 .search-result:hover{background:rgba(255,255,255,.1)}
 .search-result img{width:60px;height:60px;object-fit:cover;border-radius:8px}
 .search-result-info{flex:1}
-.search-result-name{font-weight:600;font-size:14px;margin-bottom:3px}
+.search-result-name{font-weight:700;font-size:14px;margin-bottom:3px}
 .search-result-price{color:#a0c4ff;font-size:13px}
 .size-table{width:100%;border-collapse:collapse;margin:15px 0}
 .size-table th,.size-table td{padding:10px;text-align:center;border:1px solid rgba(255,255,255,.15);font-size:13px}
@@ -162,64 +196,82 @@ section{padding:80px 60px;max-width:1400px;margin:0 auto}
 .cookies.active{display:block}
 .cookies p{font-size:13px;color:rgba(255,255,255,.8);margin-bottom:15px;line-height:1.5}
 .cookies-btns{display:flex;gap:10px}
-.cookies-btns button{flex:1;padding:10px;border-radius:10px;border:none;cursor:pointer;font-weight:600;font-size:13px}
+.cookies-btns button{flex:1;padding:10px;border-radius:10px;border:none;cursor:pointer;font-weight:700;font-size:13px}
 .cookies-accept{background:#a0c4ff;color:#0a1628}
 .cookies-decline{background:rgba(255,255,255,.1);color:#fff}
-footer{background:rgba(0,0,0,.3);border-top:1px solid rgba(160,196,255,.1);padding:50px 60px 30px;margin-top:60px}
+
+/* FOOTER */
+footer{background:rgba(0,0,0,.3);border-top:1px solid rgba(160,196,255,.1);padding:50px 70px 30px;margin-top:60px;position:relative;z-index:1}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;max-width:1400px;margin:0 auto 30px}
 .footer-col h4{color:#a0c4ff;font-size:13px;text-transform:uppercase;letter-spacing:1px;margin-bottom:15px}
 .footer-col p,.footer-col a{color:rgba(255,255,255,.6);font-size:13px;line-height:1.8;display:block}
 .footer-col a:hover{color:#a0c4ff}
 .footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:20px;text-align:center;color:rgba(255,255,255,.4);font-size:12px;max-width:1400px;margin:0 auto}
 .footer-bottom a{color:rgba(255,255,255,.5);margin:0 10px}
-.toast{position:fixed;top:20px;right:20px;background:rgba(160,196,255,.95);color:#0a1628;padding:13px 22px;border-radius:12px;font-weight:600;z-index:9999;animation:slideIn .3s ease;font-size:14px}
+
+/* TOAST */
+.toast{position:fixed;top:90px;right:20px;background:rgba(160,196,255,.95);color:#0a1628;padding:13px 22px;border-radius:12px;font-weight:700;z-index:9999;animation:slideIn .3s ease;font-size:14px}
 @keyframes slideIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
-@media(max-width:900px){nav{padding:12px 20px}.nav-btn{padding:6px 10px;font-size:11px}.nav-logo{font-size:18px}.hero{flex-direction:column;padding:100px 20px 40px;text-align:center}.hero-title{font-size:42px}.hero-content{max-width:100%}section{padding:50px 20px}.about-grid,.contact-grid{grid-template-columns:1fr}.about-features{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr;gap:25px}.checkout-section{padding:80px 20px 50px}.checkout-box{padding:25px}.form-row{grid-template-columns:1fr}.products-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:500px){.products-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}}
+
+@media(max-width:900px){
+  nav{flex-wrap:wrap;border-radius:24px}
+  .nav-logo{order:-1;width:100%;text-align:center;margin-bottom:6px}
+  .hero{flex-direction:column;padding:160px 20px 40px;text-align:center}
+  .hero-title{font-size:24px}
+  .hero-content{max-width:100%}
+  section{padding:50px 20px}
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .about-features{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:25px}
+  .checkout-section{padding:140px 20px 50px}
+  .checkout-box{padding:25px}
+  .form-row{grid-template-columns:1fr}
+  .products-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:500px){.products-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}.hero-title{font-size:18px}}
 </style>
 </head>
 <body>
+
+<div class="bokeh b1"></div><div class="bokeh b2"></div><div class="bokeh b3"></div>
+
+<!-- NAV -->
 <nav>
   <div class="nav-left">
     <button class="nav-btn active" onclick="showSection('top',this)">TOP</button>
     <button class="nav-btn" onclick="showSection('catalog',this)">CATALOG</button>
-    <button class="nav-btn" onclick="showSection('about',this)">ABOUT</button>
-    <button class="nav-btn" onclick="showSection('lookbook',this)">LOOKBOOK</button>
-    <button class="nav-btn" onclick="showSection('contact',this)">CONTACT</button>
-    <button class="nav-btn" onclick="showSection('faq',this)">FAQ</button>
-    <button class="nav-btn" onclick="showSection('shipping',this)">SHIPPING</button>
   </div>
-  <div class="nav-logo">wexchs</div>
+  <div class="nav-logo">WEXCHS</div>
   <div class="nav-right">
     <button class="icon-btn" onclick="openModal('searchModal')">🔍</button>
     <button class="icon-btn" onclick="openModal('wishlistModal')">♡<span class="cart-count" id="wishCount">0</span></button>
-    <button class="icon-btn" onclick="openCart()">🛒<span class="cart-count" id="cartCount">0</span></button>
+    <button class="icon-btn cart-pill" onclick="openCart()">🛒 CART <span id="cartCount">0</span></button>
   </div>
 </nav>
 
+<!-- HERO -->
 <section class="hero" id="section-top">
   <div class="hero-content">
-    <h1 class="hero-title">Wear the <span>future</span>,<br>built in glass & light.</h1>
+    <h1 class="hero-title">WEAR THE <span>FUTURE</span>,<br>BUILT IN GLASS &amp; LIGHT.</h1>
     <p class="hero-subtitle">Avant-garde streetwear engineered with architectural form, tactile fabrics and visual harmony. New season, new silhouette.</p>
-    <button class="hero-btn" onclick="showSection('catalog',document.querySelectorAll('.nav-btn')[1])">VIEW COLLECTION →</button>
+    <button class="hero-btn" onclick="showSection('catalog',document.querySelectorAll('.nav-btn')[1])">VIEW COLLECTION</button>
   </div>
   <div class="hero-image">
     <div class="product-card">
-      <span class="product-tag">₽ 1 900</span>
-      <img src="img/blast.png" alt="Blast T-Shirt" class="product-img" onerror="this.style.background='linear-gradient(135deg,#1a3a6c,#0a1628)';this.style.height='300px'">
-      <div class="product-card-title">Blast T-Shirt</div>
-      <div class="product-card-sub">100% Cotton · Limited Edition</div>
-      <button class="add-to-cart" style="margin-top:15px" onclick="addToCart(1)">ADD TO CART</button>
-      <span class="product-tag2">100% Cotton</span>
+      <span class="product-tag"><b>₽ 1 900</b><br>Blast T-Shirt</span>
+      <img src="img/blast.png" alt="Blast T-Shirt" class="product-img">
+      <span class="product-tag2">100% Cotton<br>Limited Edition</span>
     </div>
   </div>
 </section>
 
+<!-- FEATURED -->
 <section style="padding-top:0">
-  <div class="section-subtitle">Exclusive Release · December 2026</div>
   <h2 class="section-title">FEATURED DROP</h2>
+  <div class="section-subtitle">Exclusive Release · December 2026</div>
 </section>
 
+<!-- CATALOG -->
 <section id="section-catalog" style="display:none">
   <h2 class="section-title">CATALOG</h2>
   <div class="catalog-filters">
@@ -229,20 +281,19 @@ footer{background:rgba(0,0,0,.3);border-top:1px solid rgba(160,196,255,.1);paddi
   <div class="products-grid" id="productsGrid"></div>
 </section>
 
+<!-- ABOUT -->
 <section id="section-about" style="display:none">
   <h2 class="section-title">ABOUT WEXCHS</h2>
-  <div class="section-subtitle">Our Story & Philosophy</div>
+  <div class="section-subtitle">Our Story &amp; Philosophy</div>
   <div class="about-grid">
     <div class="about-text">
       <h3>Avant-garde streetwear from Saransk</h3>
       <p>wexchs was born in 2024 from a simple idea: streetwear should be more than just clothing. It should be architecture you wear, a statement of visual harmony, and a tactile experience that connects you to the future of fashion.</p>
       <p>Every piece we create is designed in our Saransk studio and crafted with premium materials sourced from the finest suppliers. We believe in limited editions, sustainable practices, and pushing the boundaries of what streetwear can be.</p>
-      <p>Our signature liquid glass aesthetic isn't just a design choice — it's a philosophy. We see fashion as fluid, transparent, and ever-evolving. Just like glass, our pieces reflect light, adapt to their environment, and create something beautiful from simplicity.</p>
     </div>
     <div style="background:rgba(255,255,255,.06);border:1px solid rgba(160,196,255,.2);border-radius:20px;padding:30px">
       <h4 style="color:#a0c4ff;margin-bottom:15px">Our Process</h4>
-      <p style="color:rgba(255,255,255,.75);line-height:1.7;font-size:14px">Each wexchs piece goes through a rigorous design process. We start with architectural sketches, move to fabric prototyping, and finish with meticulous quality control. The result is clothing that feels as considered as it looks.</p>
-      <p style="color:rgba(255,255,255,.75);line-height:1.7;font-size:14px;margin-top:15px">We work with a small network of trusted manufacturers who share our commitment to quality and ethical production. Every garment is inspected by hand before it leaves our studio.</p>
+      <p style="color:rgba(255,255,255,.75);line-height:1.7;font-size:14px">Each wexchs piece goes through a rigorous design process. We start with architectural sketches, move to fabric prototyping, and finish with meticulous quality control.</p>
     </div>
   </div>
   <div class="about-features">
@@ -252,17 +303,19 @@ footer{background:rgba(0,0,0,.3);border-top:1px solid rgba(160,196,255,.1);paddi
   </div>
 </section>
 
+<!-- LOOKBOOK -->
 <section id="section-lookbook" style="display:none">
   <h2 class="section-title">LOOKBOOK</h2>
   <div class="section-subtitle">Collection 2026 · Behind the Scenes</div>
   <div class="lookbook-grid">
-    <div class="lookbook-item"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80" alt="Urban Explorer"><div class="lookbook-overlay"><h4>Urban Explorer</h4><p>Blast T-Shirt · Cargo Pants</p></div></div>
-    <div class="lookbook-item"><img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&q=80" alt="Night Vision"><div class="lookbook-overlay"><h4>Night Vision</h4><p>Minimal Windbreaker · Tech Hoodie</p></div></div>
-    <div class="lookbook-item"><img src="https://images.unsplash.com/photo-1492447166138-50c3889fccb1?w=600&q=80" alt="Studio Session"><div class="lookbook-overlay"><h4>Studio Session</h4><p>Graphic Tee · Wide Leg Trousers</p></div></div>
-    <div class="lookbook-item"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&q=80" alt="Street Style"><div class="lookbook-overlay"><h4>Street Style</h4><p>Aero Puffer · Signature Runner</p></div></div>
+    <div class="lookbook-item"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80"><div class="lookbook-overlay"><h4>Urban Explorer</h4><p>Blast T-Shirt · Cargo Pants</p></div></div>
+    <div class="lookbook-item"><img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&q=80"><div class="lookbook-overlay"><h4>Night Vision</h4><p>Minimal Windbreaker · Tech Hoodie</p></div></div>
+    <div class="lookbook-item"><img src="https://images.unsplash.com/photo-1492447166138-50c3889fccb1?w=600&q=80"><div class="lookbook-overlay"><h4>Studio Session</h4><p>Graphic Tee · Wide Leg Trousers</p></div></div>
+    <div class="lookbook-item"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&q=80"><div class="lookbook-overlay"><h4>Street Style</h4><p>Aero Puffer · Signature Runner</p></div></div>
   </div>
 </section>
 
+<!-- CONTACT -->
 <section id="section-contact" style="display:none">
   <h2 class="section-title">CONTACT US</h2>
   <div class="section-subtitle">We'd love to hear from you</div>
@@ -273,7 +326,6 @@ footer{background:rgba(0,0,0,.3);border-top:1px solid rgba(160,196,255,.1);paddi
       <div class="contact-item"><h4>Telegram</h4><a href="https://t.me/WEXCHSTRT" target="_blank">@wexchs_support</a></div>
       <div class="contact-item"><h4>Instagram</h4><a href="https://www.instagram.com/wexchs" target="_blank">@wexchs.official</a></div>
       <div class="contact-item"><h4>Address</h4><p>ul. A. Lussa 8a, Saransk, 430017</p></div>
-      <div class="contact-item"><h4>Hours</h4><p>Mon-Fri: 10:00-19:00</p></div>
     </div>
     <form class="contact-form" onsubmit="event.preventDefault();toast('✓ Message sent');this.reset()">
       <input type="text" placeholder="Name *" required>
@@ -285,84 +337,58 @@ footer{background:rgba(0,0,0,.3);border-top:1px solid rgba(160,196,255,.1);paddi
   </div>
 </section>
 
+<!-- FAQ -->
 <section id="section-faq" style="display:none">
   <h2 class="section-title">FAQ</h2>
   <div class="section-subtitle">Frequently Asked Questions</div>
   <div class="faq-list">
-    <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">What is wexchs?</div><div class="faq-answer"><p>wexchs is an avant-garde streetwear brand based in Saransk, Russia. We create limited-edition designer clothing with architectural form, tactile fabrics, and visual harmony.</p></div></div>
-    <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">Where are your products made?</div><div class="faq-answer"><p>All our products are designed in Saransk and manufactured in Russia using premium materials from local suppliers.</p></div></div>
-    <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">How do I find my size?</div><div class="faq-answer"><p>Each product page includes a Size Guide link with detailed measurements. Our items generally have an oversized/relaxed fit — if you're between sizes, we recommend sizing down for a more fitted look.</p></div></div>
-    <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">What payment methods do you accept?</div><div class="faq-answer"><p>We accept credit/debit cards (Visa, Mastercard, Mir) via secure online payment through YooKassa.</p></div></div>
-    <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">How long does delivery take?</div><div class="faq-answer"><p>Почта России (Отделение/ПВЗ): 3-10 дней. Почта России (Курьер до двери): 2-7 дней. Delivery cost is calculated automatically based on your address.</p></div></div>
-    <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">What is your return policy?</div><div class="faq-answer"><p>Items may be returned within 14 days of delivery in original, unworn condition with tags attached. See our Shipping & Returns page for full details.</p></div></div>
-    <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">How should I care for my wexchs items?</div><div class="faq-answer"><p>Most items are machine washable in cold water. Avoid bleach and tumble drying. Check the care label on each product for specific instructions.</p></div></div>
-    <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">Are your products limited edition?</div><div class="faq-answer"><p>Yes. Most of our drops are produced in limited quantities. Once an item sells out, it may not be restocked.</p></div></div>
+    <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">What is wexchs?</div><div class="faq-answer"><p>Avant-garde streetwear brand from Saransk, Russia. Limited-edition designer clothing with architectural form.</p></div></div>
+    <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">How do I find my size?</div><div class="faq-answer"><p>Each product page includes a Size Guide. Our items have an oversized/relaxed fit — if between sizes, size down.</p></div></div>
+    <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">What payment methods do you accept?</div><div class="faq-answer"><p>Credit/debit cards (Visa, Mastercard, Mir) via secure online payment through YooKassa.</p></div></div>
+    <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">How long does delivery take?</div><div class="faq-answer"><p>Почта России (Отделение/ПВЗ): 3-10 дней. Почта России (Курьер до двери): 2-7 дней. Cost is calculated automatically via the Почта widget at checkout.</p></div></div>
+    <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">What is your return policy?</div><div class="faq-answer"><p>Items may be returned within 14 days of delivery in original, unworn condition with tags attached.</p></div></div>
   </div>
 </section>
 
+<!-- SHIPPING -->
 <section id="section-shipping" style="display:none">
-  <h2 class="section-title">SHIPPING & RETURNS</h2>
+  <h2 class="section-title">SHIPPING &amp; RETURNS</h2>
   <div class="section-subtitle">Everything you need to know</div>
-  <h3 style="color:#a0c4ff;margin-bottom:20px;text-align:center">Shipping Methods</h3>
   <div class="shipping-grid">
-    <div class="shipping-card">
-      <h4>Почта России — Отделение / ПВЗ</h4>
-      <p>3-10 дней. Доставка в любое отделение или пункт выдачи Почты России по всей России. Трек-номер предоставляется.</p>
-      <p style="color:#a0c4ff;font-weight:600">от 220 ₽ (Мордовия), от 380 ₽ (МСК/СПб), от 480 ₽ (другие регионы)</p>
-    </div>
-    <div class="shipping-card">
-      <h4>Почта России — Курьер до двери</h4>
-      <p>2-7 дней. Курьерская доставка до указанного адреса. Доступно в крупных городах России.</p>
-      <p style="color:#a0c4ff;font-weight:600">от 450 ₽ (Саранск), от 700 ₽ (МСК/СПб), от 850 ₽ (другие регионы)</p>
-    </div>
-  </div>
-  <div class="shipping-card" style="max-width:900px;margin:0 auto 40px">
-    <h4>Shipping Costs</h4>
-    <p>Delivery cost is calculated automatically based on your address and chosen method. Enter your city and postal code at checkout and select a delivery method to see exact prices via Почта России widget.</p>
+    <div class="shipping-card"><h4>Почта России — Отделение / ПВЗ</h4><p>3-10 дней. Доставка в любое отделение или пункт выдачи Почты России по всей России. Трек-номер предоставляется.</p></div>
+    <div class="shipping-card"><h4>Почта России — Курьер до двери</h4><p>2-7 дней. Курьерская доставка до указанного адреса. Доступно в крупных городах России.</p></div>
   </div>
   <div class="returns-box">
     <h3>Returns Policy</h3>
-    <p style="color:rgba(255,255,255,.75);margin-bottom:15px">We want you to be completely satisfied with your purchase. If for any reason you are not, you may return items under the following conditions:</p>
-    <ul>
-      <li>Items must be returned within 14 days of delivery</li>
-      <li>Items must be unworn, unwashed, and in original condition with all tags attached</li>
-      <li>Original packaging must be intact</li>
-      <li>Custom or personalized items are non-returnable</li>
-      <li>Sale items are final sale and cannot be returned</li>
-    </ul>
-    <h3 style="color:#a0c4ff;margin:25px 0 15px">How to Return</h3>
-    <ol style="color:rgba(255,255,255,.75);padding-left:20px;font-size:14px;line-height:1.8">
-      <li>Contact our customer support at <a href="mailto:wexchs@gmail.com" style="color:#a0c4ff">wexchs@gmail.com</a> or <a href="tel:+79933904714" style="color:#a0c4ff">+7 (993) 390-47-14</a> with your order number</li>
-      <li>We will provide a return shipping label</li>
-      <li>Pack the item securely and attach the label</li>
-      <li>Drop off at any Почта России location</li>
-      <li>Once we receive and inspect the item, your refund will be processed within 10 business days</li>
-    </ol>
+    <ul><li>Items must be returned within 14 days of delivery</li><li>Items must be unworn, unwashed, in original condition with tags</li><li>Original packaging must be intact</li></ul>
+    <h3 style="color:#a0c4ff;margin:20px 0 12px">How to Return</h3>
+    <ol><li>Contact support at <a href="mailto:wexchs@gmail.com">wexchs@gmail.com</a> with your order number</li><li>We provide a return label</li><li>Drop off at any Почта России location</li><li>Refund processed within 10 business days</li></ol>
   </div>
 </section>
 
+<!-- CHECKOUT -->
 <section class="checkout-section" id="section-checkout" style="display:none">
   <div class="checkout-box">
     <h2 class="section-title" style="margin-bottom:35px">Checkout</h2>
     <div class="form-section">
       <div class="form-section-title">Contact Information</div>
       <div class="form-row">
-        <div class="form-group"><label>First Name *</label><input type="text" id="firstName" placeholder="Иван"><div class="error-msg">Please enter your first name</div></div>
-        <div class="form-group"><label>Last Name *</label><input type="text" id="lastName" placeholder="Иванов"><div class="error-msg">Please enter your last name</div></div>
+        <div class="form-group"><label>First Name *</label><input type="text" id="firstName" placeholder="Иван"><div class="error-msg">Required</div></div>
+        <div class="form-group"><label>Last Name *</label><input type="text" id="lastName" placeholder="Иванов"><div class="error-msg">Required</div></div>
       </div>
       <div class="form-row">
-        <div class="form-group"><label>Email *</label><input type="email" id="email" placeholder="ivan@mail.ru"><div class="error-msg">Please enter a valid email</div></div>
-        <div class="form-group"><label>Phone *</label><input type="tel" id="phone" placeholder="+7 (900) 000-00-00"><div class="error-msg">Please enter a valid phone</div></div>
+        <div class="form-group"><label>Email *</label><input type="email" id="email" placeholder="ivan@mail.ru"><div class="error-msg">Valid email</div></div>
+        <div class="form-group"><label>Phone *</label><input type="tel" id="phone" placeholder="+7 (900) 000-00-00"><div class="error-msg">Valid phone</div></div>
       </div>
     </div>
     <div class="form-section">
       <div class="form-section-title">Delivery Address</div>
       <div class="form-row">
-        <div class="form-group"><label>City *</label><input type="text" id="city" placeholder="Москва"><div class="error-msg">Please enter your city</div></div>
-        <div class="form-group"><label>Postal Code *</label><input type="text" id="zip" placeholder="101000" maxlength="6"><div class="error-msg">Please enter postal code</div></div>
+        <div class="form-group"><label>City *</label><input type="text" id="city" placeholder="Москва"><div class="error-msg">Required</div></div>
+        <div class="form-group"><label>Postal Code *</label><input type="text" id="zip" placeholder="101000" maxlength="6"><div class="error-msg">Required</div></div>
       </div>
       <div class="form-row single">
-        <div class="form-group"><label>Street Address *</label><input type="text" id="address" placeholder="ул. Ленина, д. 10, кв. 5"><div class="error-msg">Please enter your address</div></div>
+        <div class="form-group"><label>Street Address *</label><input type="text" id="address" placeholder="ул. Ленина, д. 10, кв. 5"><div class="error-msg">Required</div></div>
       </div>
     </div>
     <div class="form-section">
@@ -383,7 +409,7 @@ footer{background:rgba(0,0,0,.3);border-top:1px solid rgba(160,196,255,.1);paddi
           <span class="delivery-price" id="price-pochta_courier">—</span></label>
       </div>
       <div id="pochtaCourierWrap" class="widget-wrap">
-        <div id="ecom-widget-courier" style="height:440px"></div>
+        <div id="ecom-widget-courier" style="height:740px"></div>
       </div>
     </div>
     <div class="form-section">
@@ -404,33 +430,33 @@ footer{background:rgba(0,0,0,.3);border-top:1px solid rgba(160,196,255,.1);paddi
     <div class="btn-row">
       <button class="btn btn-primary" id="placeOrderBtn" onclick="submitOrder()" disabled style="flex:1">Place Order</button>
     </div>
-    <div class="summary" id="orderSummary">
-      <div class="summary-row"><span>Subtotal</span><span id="sumSubtotal">0 ₽</span></div>
+    <div class="summary">
+      <div class="summary-row"><span>Subtotal</span><span id="sumSubtotal">₽ 0</span></div>
       <div class="summary-row"><span>Shipping</span><span id="sumDelivery">Select delivery method</span></div>
-      <div class="summary-row" id="promoDiscountRow" style="display:none"><span>Promo Discount</span><span id="sumPromo">- 0 ₽</span></div>
-      <div class="summary-row total"><span>Total</span><span id="sumTotal">0 ₽</span></div>
+      <div class="summary-row" id="promoDiscountRow" style="display:none"><span>Promo Discount</span><span id="sumPromo">- ₽ 0</span></div>
+      <div class="summary-row total"><span>Total</span><span id="sumTotal">₽ 0</span></div>
     </div>
   </div>
 </section>
 
+<!-- MODALS -->
 <div class="modal" id="cartModal">
   <div class="modal-content">
     <button class="modal-close" onclick="closeModal('cartModal')">✕</button>
     <h2 class="modal-title">CART</h2>
     <div id="cartItems"></div>
-    <div class="cart-total"><span>Subtotal</span><span id="cartSubtotal">0 ₽</span></div>
-    <button class="checkout-btn" onclick="goToCheckout()">PROCEED TO CHECKOUT</button>
+    <div class="cart-total"><span>Subtotal</span><span id="cartSubtotal">₽ 0</span></div>
+    <button class="checkout-btn" onclick="goToCheckout()">Checkout</button>
   </div>
 </div>
-
 <div class="modal" id="wishlistModal">
   <div class="modal-content">
     <button class="modal-close" onclick="closeModal('wishlistModal')">✕</button>
     <h2 class="modal-title">WISHLIST</h2>
     <div id="wishlistItems" style="text-align:center;padding:40px;color:rgba(255,255,255,.5)">0 items</div>
+    <button class="checkout-btn" onclick="closeModal('wishlistModal');showSection('catalog',document.querySelectorAll('.nav-btn')[1])">Back to catalog</button>
   </div>
 </div>
-
 <div class="modal" id="searchModal">
   <div class="modal-content">
     <button class="modal-close" onclick="closeModal('searchModal')">✕</button>
@@ -439,7 +465,6 @@ footer{background:rgba(0,0,0,.3);border-top:1px solid rgba(160,196,255,.1);paddi
     <div class="search-results" id="searchResults"></div>
   </div>
 </div>
-
 <div class="modal" id="sizeModal">
   <div class="modal-content">
     <button class="modal-close" onclick="closeModal('sizeModal')">✕</button>
@@ -451,15 +476,9 @@ footer{background:rgba(0,0,0,.3);border-top:1px solid rgba(160,196,255,.1);paddi
       <tr><td>L</td><td>104-108</td><td>72</td><td>48</td></tr>
       <tr><td>XL</td><td>108-112</td><td>74</td><td>50</td></tr>
     </table>
-    <div class="size-guide-note">
-      <p><strong>How to measure:</strong></p>
-      <p>Chest — measure around the fullest part of your chest.</p>
-      <p>Length — from the highest point of the shoulder to the bottom hem.</p>
-      <p>Shoulder — from one shoulder seam to the other.</p>
-    </div>
+    <div class="size-guide-note"><p><strong>How to measure:</strong> Chest — around the fullest part. Length — highest shoulder point to hem. Shoulder — seam to seam.</p></div>
   </div>
 </div>
-
 <div class="modal" id="modal404">
   <div class="modal-content" style="text-align:center">
     <button class="modal-close" onclick="closeModal('modal404')">✕</button>
@@ -468,7 +487,6 @@ footer{background:rgba(0,0,0,.3);border-top:1px solid rgba(160,196,255,.1);paddi
     <button class="checkout-btn" onclick="closeModal('modal404');showSection('top',document.querySelectorAll('.nav-btn')[0])">Go Home</button>
   </div>
 </div>
-
 <div class="modal" id="successModal">
   <div class="modal-content" style="text-align:center">
     <button class="modal-close" onclick="closeModal('successModal')">✕</button>
@@ -484,45 +502,23 @@ footer{background:rgba(0,0,0,.3);border-top:1px solid rgba(160,196,255,.1);paddi
     <button class="checkout-btn" onclick="closeModal('successModal');showSection('top',document.querySelectorAll('.nav-btn')[0])">Continue Shopping</button>
   </div>
 </div>
-
 <div class="cookies" id="cookiesBanner">
-  <p>We use cookies 🍪 to enhance your browsing experience, serve personalized ads or content, and analyze our traffic. By clicking "Accept All", you consent to our use of cookies.</p>
+  <p>We use cookies 🍪 to enhance your browsing experience. By clicking "Accept All", you consent to our use of cookies.</p>
   <div class="cookies-btns">
     <button class="cookies-accept" onclick="acceptCookies()">Accept All</button>
     <button class="cookies-decline" onclick="declineCookies()">Decline</button>
   </div>
 </div>
 
+<!-- FOOTER -->
 <footer>
   <div class="footer-grid">
-    <div class="footer-col">
-      <h4 style="font-size:20px;letter-spacing:3px;margin-bottom:15px">wexchs</h4>
-      <p>Avant-garde streetwear engineered with architectural form, tactile fabrics and visual harmony. Made in Russia.</p>
-    </div>
-    <div class="footer-col">
-      <h4>Shop</h4>
-      <a href="#" onclick="event.preventDefault();showSection('top',document.querySelectorAll('.nav-btn')[0])">Featured</a>
-      <a href="#" onclick="event.preventDefault();showSection('catalog',document.querySelectorAll('.nav-btn')[1])">Catalog</a>
-      <a href="#" onclick="event.preventDefault();openCart()">Cart</a>
-      <a href="#" onclick="event.preventDefault();openModal('wishlistModal')">Wishlist</a>
-    </div>
-    <div class="footer-col">
-      <h4>Help</h4>
-      <a href="#" onclick="event.preventDefault();showSection('shipping',document.querySelectorAll('.nav-btn')[6])">Shipping & Returns</a>
-      <a href="#" onclick="event.preventDefault();showSection('faq',document.querySelectorAll('.nav-btn')[5])">FAQ</a>
-      <a href="#" onclick="event.preventDefault();showSection('contact',document.querySelectorAll('.nav-btn')[4])">Contact Us</a>
-    </div>
-    <div class="footer-col">
-      <h4>Contact</h4>
-      <a href="mailto:wexchs@gmail.com">wexchs@gmail.com</a>
-      <a href="tel:+79933904714">+7 (993) 390-47-14</a>
-      <p style="margin-top:10px">ul. A. Lussa 8a, Saransk, 430017</p>
-    </div>
+    <div class="footer-col"><h4 style="font-size:18px;letter-spacing:3px;margin-bottom:15px" class="pixel">wexchs</h4><p>Avant-garde streetwear engineered with architectural form, tactile fabrics and visual harmony. Made in Russia.</p></div>
+    <div class="footer-col"><h4>Shop</h4><a href="#" onclick="event.preventDefault();showSection('top',document.querySelectorAll('.nav-btn')[0])">Featured</a><a href="#" onclick="event.preventDefault();showSection('catalog',document.querySelectorAll('.nav-btn')[1])">Catalog</a><a href="#" onclick="event.preventDefault();openCart()">Cart</a><a href="#" onclick="event.preventDefault();openModal('wishlistModal')">Wishlist</a></div>
+    <div class="footer-col"><h4>Help</h4><a href="#" onclick="event.preventDefault();showSection('shipping',null)">Shipping &amp; Returns</a><a href="#" onclick="event.preventDefault();showSection('faq',null)">FAQ</a><a href="#" onclick="event.preventDefault();showSection('contact',null)">Contact Us</a></div>
+    <div class="footer-col"><h4>Contact</h4><a href="mailto:wexchs@gmail.com">wexchs@gmail.com</a><a href="tel:+79933904714">+7 (993) 390-47-14</a><p style="margin-top:10px">ul. A. Lussa 8a, Saransk, 430017</p></div>
   </div>
-  <div class="footer-bottom">
-    <p>© 2026 wexchs. All rights reserved.</p>
-    <p style="margin-top:8px"><a href="#">Privacy Policy</a> · <a href="#">Terms of Service</a> · <a href="#">Cookie Policy</a></p>
-  </div>
+  <div class="footer-bottom"><p>© 2026 wexchs. All rights reserved.</p><p style="margin-top:8px"><a href="#">Privacy Policy</a> · <a href="#">Terms of Service</a> · <a href="#">Cookie Policy</a></p></div>
 </footer>
 
 <script>
@@ -577,7 +573,6 @@ function addToCart(id){
   updateCartCount();
   toast('✓ Added to cart');
 }
-
 function changeQty(id, delta){
   const item = cart.find(i => i.id === id);
   if(!item) return;
@@ -585,20 +580,15 @@ function changeQty(id, delta){
   renderCart();
   updateCartCount();
 }
-
 function removeFromCart(id){
   cart = cart.filter(i => i.id !== id);
   renderCart();
   updateCartCount();
 }
-
 function cartSubtotal(){ return cart.reduce((s,i) => s + i.price * i.qty, 0); }
-
 function updateCartCount(){
-  const count = cart.reduce((s,i) => s + i.qty, 0);
-  document.getElementById('cartCount').textContent = count;
+  document.getElementById('cartCount').textContent = cart.reduce((s,i) => s + i.qty, 0);
 }
-
 function renderCart(){
   const container = document.getElementById('cartItems');
   if(cart.length === 0){
@@ -606,40 +596,18 @@ function renderCart(){
   } else {
     container.innerHTML = cart.map(item => `
       <div class="cart-item">
-        <div class="cart-item-info">
-          <div class="cart-item-name">${item.name}</div>
-          <div class="cart-item-price">${item.price.toLocaleString('ru-RU')} ₽ × ${item.qty}</div>
-        </div>
-        <div class="cart-item-qty">
-          <button onclick="changeQty(${item.id},-1)">−</button>
-          <span>${item.qty}</span>
-          <button onclick="changeQty(${item.id},1)">+</button>
-          <button onclick="removeFromCart(${item.id})" style="background:rgba(255,100,100,.3);margin-left:8px">🗑</button>
-        </div>
+        <div class="cart-item-info"><div class="cart-item-name">${item.name}</div><div class="cart-item-price">${item.price.toLocaleString('ru-RU')} ₽ × ${item.qty}</div></div>
+        <div class="cart-item-qty"><button onclick="changeQty(${item.id},-1)">−</button><span>${item.qty}</span><button onclick="changeQty(${item.id},1)">+</button><button onclick="removeFromCart(${item.id})" style="background:rgba(255,100,100,.3);margin-left:8px">🗑</button></div>
       </div>
     `).join('');
   }
   document.getElementById('cartSubtotal').textContent = cartSubtotal().toLocaleString('ru-RU') + ' ₽';
 }
-
 function openCart(){ renderCart(); openModal('cartModal'); }
 function closeModal(id){ document.getElementById(id).classList.remove('active'); }
 function openModal(id){ document.getElementById(id).classList.add('active'); }
-
-function goToCheckout(){
-  closeModal('cartModal');
-  showSection('checkout', null);
-  renderSummary();
-}
-
-function toggleWishlist(id){
-  const idx = wishlist.indexOf(id);
-  if(idx > -1) wishlist.splice(idx, 1);
-  else wishlist.push(id);
-  document.getElementById('wishCount').textContent = wishlist.length;
-  toast(idx > -1 ? 'Removed from wishlist' : '✓ Added to wishlist');
-}
-
+function goToCheckout(){ closeModal('cartModal'); showSection('checkout', null); renderSummary(); }
+function toggleFaq(el){ el.parentElement.classList.toggle('active'); }
 function searchProducts(q){
   const container = document.getElementById('searchResults');
   if(!q.trim()){ container.innerHTML = ''; return; }
@@ -647,40 +615,30 @@ function searchProducts(q){
   container.innerHTML = results.length ? results.map(p => `
     <div class="search-result" onclick="addToCart(${p.id});closeModal('searchModal')">
       <img src="${p.img}" onerror="this.style.background='#1a3a6c'">
-      <div class="search-result-info">
-        <div class="search-result-name">${p.name}</div>
-        <div class="search-result-price">${p.price.toLocaleString('ru-RU')} ₽</div>
-      </div>
+      <div class="search-result-info"><div class="search-result-name">${p.name}</div><div class="search-result-price">${p.price.toLocaleString('ru-RU')} ₽</div></div>
     </div>
   `).join('') : '<div style="text-align:center;padding:30px;color:rgba(255,255,255,.5)">No results</div>';
 }
-
-function toggleFaq(el){ el.parentElement.classList.toggle('active'); }
-
 function applyPromo(){
   const code = document.getElementById('promoCode').value.trim().toUpperCase();
   if(code === 'WELCOME10'){
-    promoApplied = true;
-    promoDiscount = 0.1;
+    promoApplied = true; promoDiscount = 0.1;
     document.getElementById('promoInputRow').style.display = 'none';
     document.getElementById('promoApplied').style.display = 'flex';
     document.getElementById('promoName').textContent = code;
     toast('✓ Promo applied — 10% off');
     renderSummary();
-  } else {
-    toast('⚠️ Invalid promo code');
-  }
+  } else { toast('⚠️ Invalid promo code'); }
 }
-
 function removePromo(){
-  promoApplied = false;
-  promoDiscount = 0;
+  promoApplied = false; promoDiscount = 0;
   document.getElementById('promoInputRow').style.display = 'flex';
   document.getElementById('promoApplied').style.display = 'none';
   document.getElementById('promoCode').value = '';
   renderSummary();
 }
 
+// === POCHTA WIDGETS ===
 const POCHTA_OFFICE_ID = 64274;
 const POCHTA_COURIER_ID = 64275;
 let pOfficeLoaded = false, pCourierLoaded = false, pActiveType = null;
@@ -700,7 +658,6 @@ function loadPochtaOffice(){
   };
   document.body.appendChild(s);
 }
-
 function loadPochtaCourier(){
   if(pCourierLoaded) return;
   const zip = document.getElementById('zip').value.trim();
@@ -716,7 +673,6 @@ function loadPochtaCourier(){
   };
   document.body.appendChild(s);
 }
-
 function pochtaCallback(data){
   const price = Math.round((data.cashOfDelivery || 0) / 100);
   const v = data.deliveryDescription && data.deliveryDescription.values;
@@ -763,11 +719,8 @@ function renderSummary(){
   if(promoApplied){
     document.getElementById('promoDiscountRow').style.display = 'flex';
     document.getElementById('sumPromo').textContent = '- ' + discount.toLocaleString('ru-RU') + ' ₽';
-  } else {
-    document.getElementById('promoDiscountRow').style.display = 'none';
-  }
+  } else { document.getElementById('promoDiscountRow').style.display = 'none'; }
 }
-
 document.getElementById('agreeTerms').addEventListener('change', function(){
   const price = window._deliveryPrice || 0;
   document.getElementById('placeOrderBtn').disabled = !price || !this.checked;
@@ -814,37 +767,24 @@ async function submitOrder(){
         description: 'WEXCHS Order #' + orderId,
         orderId: 'WEXCHS-' + orderId,
         email,
-        delivery: {
-          method, price, city, zip, address,
+        delivery: { method, price, city, zip, address,
           pochtaIndex: window._pochtaIndex || '',
           pochtaAddress: window._pochtaAddress || '',
           customerName: firstName + ' ' + lastName,
-          customerPhone: phone
-        }
+          customerPhone: phone }
       })
     });
     const data = await res.json();
-    if(data.paymentUrl){
-      window.location.href = data.paymentUrl;
-    } else {
-      toast('❌ ' + (data.error || 'Ошибка оплаты'));
-      btn.disabled = false;
-      btn.textContent = 'Place Order';
-    }
-  } catch(e){
-    toast('❌ Ошибка сети');
-    btn.disabled = false;
-    btn.textContent = 'Place Order';
-  }
+    if(data.paymentUrl){ window.location.href = data.paymentUrl; }
+    else { toast('❌ ' + (data.error || 'Ошибка оплаты')); btn.disabled = false; btn.textContent = 'Place Order'; }
+  } catch(e){ toast('❌ Ошибка сети'); btn.disabled = false; btn.textContent = 'Place Order'; }
 }
 
 function acceptCookies(){ document.getElementById('cookiesBanner').classList.remove('active'); localStorage.setItem('cookies','accepted'); }
 function declineCookies(){ document.getElementById('cookiesBanner').classList.remove('active'); localStorage.setItem('cookies','declined'); }
-
 function toast(msg){
   const t = document.createElement('div');
-  t.className = 'toast';
-  t.textContent = msg;
+  t.className = 'toast'; t.textContent = msg;
   document.body.appendChild(t);
   setTimeout(() => t.remove(), 3000);
 }
