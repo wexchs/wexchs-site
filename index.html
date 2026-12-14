@@ -6,14 +6,14 @@
 <title>wexchs — Designer Streetwear · Collection 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
-body{background:linear-gradient(135deg,#0a1628 0%,#1a3a6c 50%,#0a1628 100%);min-height:100vh;color:#fff;overflow-x:hidden;position:relative}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#0a1628 0%,#1a3a6c 50%,#0a1628 100%);min-height:100vh;color:#fff;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 .pixel{font-family:'Press Start 2P',monospace}
 
-/* NAV — pill bar как на первом скрине */
+/* NAV */
 nav{position:fixed;top:18px;left:18px;right:18px;z-index:1000;background:rgba(16,38,74,.55);backdrop-filter:blur(18px);border:1px solid rgba(160,196,255,.25);border-radius:40px;padding:10px 18px;display:flex;align-items:center;justify-content:space-between}
 .nav-left{display:flex;gap:8px}
 .nav-btn{background:transparent;border:1px solid transparent;color:rgba(255,255,255,.85);padding:10px 22px;border-radius:24px;cursor:pointer;font-size:12px;font-weight:700;letter-spacing:1px;transition:all .2s}
@@ -26,7 +26,7 @@ nav{position:fixed;top:18px;left:18px;right:18px;z-index:1000;background:rgba(16
 .icon-btn.cart-pill{width:auto;padding:0 18px;gap:8px;border-radius:24px;font-weight:700;font-size:12px}
 .cart-count{position:absolute;top:-6px;right:-6px;background:#a0c4ff;color:#0a1628;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
 
-/* BOKEH spheres */
+/* BOKEH */
 .bokeh{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(180,210,255,.35),rgba(120,160,220,.05) 60%,transparent 70%);filter:blur(2px);pointer-events:none;z-index:0}
 .b1{width:340px;height:340px;top:-60px;right:-40px}
 .b2{width:220px;height:220px;bottom:120px;right:60px}
@@ -290,10 +290,12 @@ footer{background:rgba(0,0,0,.3);border-top:1px solid rgba(160,196,255,.1);paddi
       <h3>Avant-garde streetwear from Saransk</h3>
       <p>wexchs was born in 2024 from a simple idea: streetwear should be more than just clothing. It should be architecture you wear, a statement of visual harmony, and a tactile experience that connects you to the future of fashion.</p>
       <p>Every piece we create is designed in our Saransk studio and crafted with premium materials sourced from the finest suppliers. We believe in limited editions, sustainable practices, and pushing the boundaries of what streetwear can be.</p>
+      <p>Our signature liquid glass aesthetic isn't just a design choice — it's a philosophy. We see fashion as fluid, transparent, and ever-evolving. Just like glass, our pieces reflect light, adapt to their environment, and create something beautiful from simplicity.</p>
     </div>
     <div style="background:rgba(255,255,255,.06);border:1px solid rgba(160,196,255,.2);border-radius:20px;padding:30px">
       <h4 style="color:#a0c4ff;margin-bottom:15px">Our Process</h4>
-      <p style="color:rgba(255,255,255,.75);line-height:1.7;font-size:14px">Each wexchs piece goes through a rigorous design process. We start with architectural sketches, move to fabric prototyping, and finish with meticulous quality control.</p>
+      <p style="color:rgba(255,255,255,.75);line-height:1.7;font-size:14px">Each wexchs piece goes through a rigorous design process. We start with architectural sketches, move to fabric prototyping, and finish with meticulous quality control. The result is clothing that feels as considered as it looks.</p>
+      <p style="color:rgba(255,255,255,.75);line-height:1.7;font-size:14px;margin-top:15px">We work with a small network of trusted manufacturers who share our commitment to quality and ethical production. Every garment is inspected by hand before it leaves our studio.</p>
     </div>
   </div>
   <div class="about-features">
@@ -326,6 +328,7 @@ footer{background:rgba(0,0,0,.3);border-top:1px solid rgba(160,196,255,.1);paddi
       <div class="contact-item"><h4>Telegram</h4><a href="https://t.me/WEXCHSTRT" target="_blank">@wexchs_support</a></div>
       <div class="contact-item"><h4>Instagram</h4><a href="https://www.instagram.com/wexchs" target="_blank">@wexchs.official</a></div>
       <div class="contact-item"><h4>Address</h4><p>ul. A. Lussa 8a, Saransk, 430017</p></div>
+      <div class="contact-item"><h4>Hours</h4><p>Mon-Fri: 10:00-19:00</p></div>
     </div>
     <form class="contact-form" onsubmit="event.preventDefault();toast('✓ Message sent');this.reset()">
       <input type="text" placeholder="Name *" required>
@@ -342,11 +345,14 @@ footer{background:rgba(0,0,0,.3);border-top:1px solid rgba(160,196,255,.1);paddi
   <h2 class="section-title">FAQ</h2>
   <div class="section-subtitle">Frequently Asked Questions</div>
   <div class="faq-list">
-    <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">What is wexchs?</div><div class="faq-answer"><p>Avant-garde streetwear brand from Saransk, Russia. Limited-edition designer clothing with architectural form.</p></div></div>
-    <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">How do I find my size?</div><div class="faq-answer"><p>Each product page includes a Size Guide. Our items have an oversized/relaxed fit — if between sizes, size down.</p></div></div>
-    <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">What payment methods do you accept?</div><div class="faq-answer"><p>Credit/debit cards (Visa, Mastercard, Mir) via secure online payment through YooKassa.</p></div></div>
-    <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">How long does delivery take?</div><div class="faq-answer"><p>Почта России (Отделение/ПВЗ): 3-10 дней. Почта России (Курьер до двери): 2-7 дней. Cost is calculated automatically via the Почта widget at checkout.</p></div></div>
-    <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">What is your return policy?</div><div class="faq-answer"><p>Items may be returned within 14 days of delivery in original, unworn condition with tags attached.</p></div></div>
+    <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">What is wexchs?</div><div class="faq-answer"><p>wexchs is an avant-garde streetwear brand based in Saransk, Russia. We create limited-edition designer clothing with architectural form, tactile fabrics, and visual harmony.</p></div></div>
+    <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">Where are your products made?</div><div class="faq-answer"><p>All our products are designed in Saransk and manufactured in Russia using premium materials from local suppliers.</p></div></div>
+    <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">How do I find my size?</div><div class="faq-answer"><p>Each product page includes a Size Guide link with detailed measurements. Our items generally have an oversized/relaxed fit — if you're between sizes, we recommend sizing down for a more fitted look.</p></div></div>
+    <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">What payment methods do you accept?</div><div class="faq-answer"><p>We accept credit/debit cards (Visa, Mastercard, Mir) via secure online payment through YooKassa.</p></div></div>
+    <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">How long does delivery take?</div><div class="faq-answer"><p>Почта России (Отделение/ПВЗ): 3-10 дней. Почта России (Курьер до двери): 2-7 дней. Delivery cost is calculated automatically via the Почта widget at checkout.</p></div></div>
+    <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">What is your return policy?</div><div class="faq-answer"><p>Items may be returned within 14 days of delivery in original, unworn condition with tags attached. See our Shipping & Returns page for full details.</p></div></div>
+    <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">How should I care for my wexchs items?</div><div class="faq-answer"><p>Most items are machine washable in cold water. Avoid bleach and tumble drying. Check the care label on each product for specific instructions.</p></div></div>
+    <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">Are your products limited edition?</div><div class="faq-answer"><p>Yes. Most of our drops are produced in limited quantities. Once an item sells out, it may not be restocked.</p></div></div>
   </div>
 </section>
 
@@ -354,15 +360,41 @@ footer{background:rgba(0,0,0,.3);border-top:1px solid rgba(160,196,255,.1);paddi
 <section id="section-shipping" style="display:none">
   <h2 class="section-title">SHIPPING &amp; RETURNS</h2>
   <div class="section-subtitle">Everything you need to know</div>
+  <h3 style="color:#a0c4ff;margin-bottom:20px;text-align:center">Shipping Methods</h3>
   <div class="shipping-grid">
-    <div class="shipping-card"><h4>Почта России — Отделение / ПВЗ</h4><p>3-10 дней. Доставка в любое отделение или пункт выдачи Почты России по всей России. Трек-номер предоставляется.</p></div>
-    <div class="shipping-card"><h4>Почта России — Курьер до двери</h4><p>2-7 дней. Курьерская доставка до указанного адреса. Доступно в крупных городах России.</p></div>
+    <div class="shipping-card">
+      <h4>Почта России — Отделение / ПВЗ</h4>
+      <p>3-10 дней. Доставка в любое отделение или пункт выдачи Почты России по всей России. Трек-номер предоставляется.</p>
+      <p style="color:#a0c4ff;font-weight:600">от 220 ₽ (Мордовия), от 380 ₽ (МСК/СПб), от 480 ₽ (другие регионы)</p>
+    </div>
+    <div class="shipping-card">
+      <h4>Почта России — Курьер до двери</h4>
+      <p>2-7 дней. Курьерская доставка до указанного адреса. Доступно в крупных городах России.</p>
+      <p style="color:#a0c4ff;font-weight:600">от 450 ₽ (Саранск), от 700 ₽ (МСК/СПб), от 850 ₽ (другие регионы)</p>
+    </div>
+  </div>
+  <div class="shipping-card" style="max-width:900px;margin:0 auto 40px">
+    <h4>Shipping Costs</h4>
+    <p>Delivery cost is calculated automatically based on your address and chosen method. Enter your city and postal code at checkout and select a delivery method to see exact prices via Почта России widget.</p>
   </div>
   <div class="returns-box">
     <h3>Returns Policy</h3>
-    <ul><li>Items must be returned within 14 days of delivery</li><li>Items must be unworn, unwashed, in original condition with tags</li><li>Original packaging must be intact</li></ul>
-    <h3 style="color:#a0c4ff;margin:20px 0 12px">How to Return</h3>
-    <ol><li>Contact support at <a href="mailto:wexchs@gmail.com">wexchs@gmail.com</a> with your order number</li><li>We provide a return label</li><li>Drop off at any Почта России location</li><li>Refund processed within 10 business days</li></ol>
+    <p style="color:rgba(255,255,255,.75);margin-bottom:15px">We want you to be completely satisfied with your purchase. If for any reason you are not, you may return items under the following conditions:</p>
+    <ul>
+      <li>Items must be returned within 14 days of delivery</li>
+      <li>Items must be unworn, unwashed, and in original condition with all tags attached</li>
+      <li>Original packaging must be intact</li>
+      <li>Custom or personalized items are non-returnable</li>
+      <li>Sale items are final sale and cannot be returned</li>
+    </ul>
+    <h3 style="color:#a0c4ff;margin:25px 0 15px">How to Return</h3>
+    <ol style="color:rgba(255,255,255,.75);padding-left:20px;font-size:14px;line-height:1.8">
+      <li>Contact our customer support at <a href="mailto:wexchs@gmail.com" style="color:#a0c4ff">wexchs@gmail.com</a> or <a href="tel:+79933904714" style="color:#a0c4ff">+7 (993) 390-47-14</a> with your order number</li>
+      <li>We will provide a return shipping label</li>
+      <li>Pack the item securely and attach the label</li>
+      <li>Drop off at any Почта России location</li>
+      <li>Once we receive and inspect the item, your refund will be processed within 10 business days</li>
+    </ol>
   </div>
 </section>
 
