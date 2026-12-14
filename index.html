@@ -12,8 +12,6 @@
 body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#0a1628 0%,#1a3a6c 50%,#0a1628 100%);min-height:100vh;color:#fff;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 .pixel{font-family:'Press Start 2P',monospace}
-
-/* NAV */
 nav{position:fixed;top:18px;left:18px;right:18px;z-index:1000;background:rgba(16,38,74,.55);backdrop-filter:blur(18px);border:1px solid rgba(160,196,255,.25);border-radius:40px;padding:10px 18px;display:flex;align-items:center;justify-content:space-between}
 .nav-left{display:flex;gap:8px}
 .nav-btn{background:transparent;border:1px solid transparent;color:rgba(255,255,255,.85);padding:10px 22px;border-radius:24px;cursor:pointer;font-size:12px;font-weight:700;letter-spacing:1px;transition:all .2s}
@@ -25,14 +23,10 @@ nav{position:fixed;top:18px;left:18px;right:18px;z-index:1000;background:rgba(16
 .icon-btn:hover{background:rgba(255,255,255,.22)}
 .icon-btn.cart-pill{width:auto;padding:0 18px;gap:8px;border-radius:24px;font-weight:700;font-size:12px}
 .cart-count{position:absolute;top:-6px;right:-6px;background:#a0c4ff;color:#0a1628;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
-
-/* BOKEH */
 .bokeh{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(180,210,255,.35),rgba(120,160,220,.05) 60%,transparent 70%);filter:blur(2px);pointer-events:none;z-index:0}
 .b1{width:340px;height:340px;top:-60px;right:-40px}
 .b2{width:220px;height:220px;bottom:120px;right:60px}
 .b3{width:160px;height:160px;bottom:-30px;left:-30px}
-
-/* HERO */
 .hero{min-height:100vh;display:flex;align-items:center;padding:140px 70px 60px;position:relative;overflow:hidden;z-index:1}
 .hero::before{content:'WEXCHS';position:absolute;font-family:'Press Start 2P',monospace;font-size:200px;font-weight:900;color:rgba(160,196,255,.05);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:0;white-space:nowrap}
 .hero-content{flex:1;z-index:1;max-width:620px}
@@ -48,13 +42,9 @@ nav{position:fixed;top:18px;left:18px;right:18px;z-index:1000;background:rgba(16
 .product-tag{position:absolute;background:rgba(16,38,74,.92);color:#fff;padding:8px 16px;border-radius:16px;font-size:11px;font-weight:700;top:-14px;right:18px;text-align:center;line-height:1.5}
 .product-tag b{color:#a0c4ff;font-size:13px}
 .product-tag2{position:absolute;background:rgba(16,38,74,.92);color:#fff;padding:8px 16px;border-radius:16px;font-size:11px;font-weight:700;bottom:-14px;right:18px;text-align:center;line-height:1.5}
-
-/* SECTIONS */
 section{padding:80px 70px;max-width:1400px;margin:0 auto;position:relative;z-index:1}
 .section-title{font-family:'Press Start 2P',monospace;font-size:34px;text-align:center;margin-bottom:14px;letter-spacing:2px}
 .section-subtitle{text-align:center;color:rgba(255,255,255,.6);margin-bottom:50px;font-size:14px}
-
-/* CATALOG */
 .catalog-filters{display:flex;justify-content:center;gap:12px;margin-bottom:40px}
 .filter-btn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;padding:10px 24px;border-radius:24px;cursor:pointer;font-size:12px;font-weight:700;transition:all .2s}
 .filter-btn:hover,.filter-btn.active{background:rgba(160,196,255,.2);border-color:rgba(160,196,255,.45)}
@@ -66,8 +56,6 @@ section{padding:80px 70px;max-width:1400px;margin:0 auto;position:relative;z-ind
 .product-item-price{color:#a0c4ff;font-size:18px;font-weight:700;margin-bottom:14px}
 .add-to-cart{width:100%;background:rgba(160,196,255,.15);border:1px solid rgba(160,196,255,.3);color:#fff;padding:12px;border-radius:12px;cursor:pointer;font-weight:700;font-size:12px;letter-spacing:1px;transition:all .2s}
 .add-to-cart:hover{background:rgba(160,196,255,.3)}
-
-/* ABOUT */
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-bottom:50px}
 .about-text h3{font-size:26px;margin-bottom:18px;color:#a0c4ff}
 .about-text p{color:rgba(255,255,255,.75);line-height:1.7;margin-bottom:14px;font-size:15px}
@@ -76,8 +64,6 @@ section{padding:80px 70px;max-width:1400px;margin:0 auto;position:relative;z-ind
 .feature-icon{font-size:34px;margin-bottom:14px}
 .feature h4{font-size:17px;margin-bottom:10px;color:#a0c4ff}
 .feature p{color:rgba(255,255,255,.7);font-size:14px;line-height:1.6}
-
-/* LOOKBOOK */
 .lookbook-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
 .lookbook-item{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/4}
 .lookbook-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
@@ -85,8 +71,6 @@ section{padding:80px 70px;max-width:1400px;margin:0 auto;position:relative;z-ind
 .lookbook-overlay{position:absolute;bottom:0;left:0;right:0;padding:20px;background:linear-gradient(transparent,rgba(0,0,0,.8))}
 .lookbook-overlay h4{font-size:17px;margin-bottom:4px}
 .lookbook-overlay p{font-size:13px;color:rgba(255,255,255,.7)}
-
-/* CONTACT */
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
 .contact-info{display:flex;flex-direction:column;gap:16px}
 .contact-item{background:rgba(255,255,255,.06);border:1px solid rgba(160,196,255,.18);border-radius:16px;padding:18px}
@@ -97,8 +81,6 @@ section{padding:80px 70px;max-width:1400px;margin:0 auto;position:relative;z-ind
 .contact-form input:focus,.contact-form textarea:focus{border-color:#a0c4ff}
 .contact-form textarea{min-height:120px;resize:vertical}
 .contact-form button{background:linear-gradient(135deg,#a0c4ff 0%,#6a9fff 100%);color:#0a1628;border:none;padding:14px;border-radius:12px;font-weight:700;cursor:pointer;font-size:14px}
-
-/* FAQ */
 .faq-list{max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
 .faq-item{background:rgba(255,255,255,.06);border:1px solid rgba(160,196,255,.18);border-radius:14px;overflow:hidden}
 .faq-question{padding:18px 22px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:15px}
@@ -106,8 +88,6 @@ section{padding:80px 70px;max-width:1400px;margin:0 auto;position:relative;z-ind
 .faq-item.active .faq-question::after{transform:rotate(180deg)}
 .faq-answer{max-height:0;overflow:hidden;transition:max-height .3s;padding:0 22px;color:rgba(255,255,255,.7);font-size:14px;line-height:1.6}
 .faq-item.active .faq-answer{max-height:240px;padding:0 22px 18px}
-
-/* SHIPPING */
 .shipping-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin-bottom:36px}
 .shipping-card{background:rgba(255,255,255,.06);border:1px solid rgba(160,196,255,.18);border-radius:18px;padding:24px}
 .shipping-card h4{color:#a0c4ff;margin-bottom:10px;font-size:16px}
@@ -116,8 +96,6 @@ section{padding:80px 70px;max-width:1400px;margin:0 auto;position:relative;z-ind
 .returns-box h3{color:#a0c4ff;margin-bottom:14px}
 .returns-box ul,.returns-box ol{color:rgba(255,255,255,.7);padding-left:20px;font-size:14px;line-height:1.8}
 .returns-box a{color:#a0c4ff}
-
-/* CHECKOUT */
 .checkout-section{padding:120px 70px 80px;max-width:900px;margin:0 auto}
 .checkout-box{background:rgba(255,255,255,.06);backdrop-filter:blur(20px);border:1px solid rgba(160,196,255,.22);border-radius:28px;padding:40px}
 .form-section{margin-bottom:28px}
@@ -159,8 +137,6 @@ section{padding:80px 70px;max-width:1400px;margin:0 auto;position:relative;z-ind
 .summary{background:rgba(255,255,255,.05);border-radius:16px;padding:20px;margin-top:24px}
 .summary-row{display:flex;justify-content:space-between;padding:8px 0;font-size:14px}
 .summary-row.total{border-top:1px solid rgba(255,255,255,.12);padding-top:14px;margin-top:10px;font-size:18px;font-weight:700}
-
-/* MODALS */
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(10px);z-index:2000;align-items:center;justify-content:center;padding:20px}
 .modal.active{display:flex}
 .modal-content{background:linear-gradient(135deg,#1a3a6c 0%,#0a1628 100%);border:1px solid rgba(160,196,255,.25);border-radius:26px;padding:35px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
@@ -199,8 +175,6 @@ section{padding:80px 70px;max-width:1400px;margin:0 auto;position:relative;z-ind
 .cookies-btns button{flex:1;padding:10px;border-radius:10px;border:none;cursor:pointer;font-weight:700;font-size:13px}
 .cookies-accept{background:#a0c4ff;color:#0a1628}
 .cookies-decline{background:rgba(255,255,255,.1);color:#fff}
-
-/* FOOTER */
 footer{background:rgba(0,0,0,.3);border-top:1px solid rgba(160,196,255,.1);padding:50px 70px 30px;margin-top:60px;position:relative;z-index:1}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;max-width:1400px;margin:0 auto 30px}
 .footer-col h4{color:#a0c4ff;font-size:13px;text-transform:uppercase;letter-spacing:1px;margin-bottom:15px}
@@ -208,34 +182,14 @@ footer{background:rgba(0,0,0,.3);border-top:1px solid rgba(160,196,255,.1);paddi
 .footer-col a:hover{color:#a0c4ff}
 .footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:20px;text-align:center;color:rgba(255,255,255,.4);font-size:12px;max-width:1400px;margin:0 auto}
 .footer-bottom a{color:rgba(255,255,255,.5);margin:0 10px}
-
-/* TOAST */
 .toast{position:fixed;top:90px;right:20px;background:rgba(160,196,255,.95);color:#0a1628;padding:13px 22px;border-radius:12px;font-weight:700;z-index:9999;animation:slideIn .3s ease;font-size:14px}
 @keyframes slideIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
-
-@media(max-width:900px){
-  nav{flex-wrap:wrap;border-radius:24px}
-  .nav-logo{order:-1;width:100%;text-align:center;margin-bottom:6px}
-  .hero{flex-direction:column;padding:160px 20px 40px;text-align:center}
-  .hero-title{font-size:24px}
-  .hero-content{max-width:100%}
-  section{padding:50px 20px}
-  .about-grid,.contact-grid{grid-template-columns:1fr}
-  .about-features{grid-template-columns:1fr}
-  .footer-grid{grid-template-columns:1fr 1fr;gap:25px}
-  .checkout-section{padding:140px 20px 50px}
-  .checkout-box{padding:25px}
-  .form-row{grid-template-columns:1fr}
-  .products-grid{grid-template-columns:1fr 1fr}
-}
+@media(max-width:900px){nav{flex-wrap:wrap;border-radius:24px}.nav-logo{order:-1;width:100%;text-align:center;margin-bottom:6px}.hero{flex-direction:column;padding:160px 20px 40px;text-align:center}.hero-title{font-size:24px}.hero-content{max-width:100%}section{padding:50px 20px}.about-grid,.contact-grid{grid-template-columns:1fr}.about-features{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr;gap:25px}.checkout-section{padding:140px 20px 50px}.checkout-box{padding:25px}.form-row{grid-template-columns:1fr}.products-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:500px){.products-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}.hero-title{font-size:18px}}
 </style>
 </head>
 <body>
-
 <div class="bokeh b1"></div><div class="bokeh b2"></div><div class="bokeh b3"></div>
-
-<!-- NAV -->
 <nav>
   <div class="nav-left">
     <button class="nav-btn active" onclick="showSection('top',this)">TOP</button>
@@ -248,8 +202,6 @@ footer{background:rgba(0,0,0,.3);border-top:1px solid rgba(160,196,255,.1);paddi
     <button class="icon-btn cart-pill" onclick="openCart()">🛒 CART <span id="cartCount">0</span></button>
   </div>
 </nav>
-
-<!-- HERO -->
 <section class="hero" id="section-top">
   <div class="hero-content">
     <h1 class="hero-title">WEAR THE <span>FUTURE</span>,<br>BUILT IN GLASS &amp; LIGHT.</h1>
@@ -264,14 +216,10 @@ footer{background:rgba(0,0,0,.3);border-top:1px solid rgba(160,196,255,.1);paddi
     </div>
   </div>
 </section>
-
-<!-- FEATURED -->
 <section style="padding-top:0">
   <h2 class="section-title">FEATURED DROP</h2>
   <div class="section-subtitle">Exclusive Release · December 2026</div>
 </section>
-
-<!-- CATALOG -->
 <section id="section-catalog" style="display:none">
   <h2 class="section-title">CATALOG</h2>
   <div class="catalog-filters">
@@ -280,8 +228,6 @@ footer{background:rgba(0,0,0,.3);border-top:1px solid rgba(160,196,255,.1);paddi
   </div>
   <div class="products-grid" id="productsGrid"></div>
 </section>
-
-<!-- ABOUT -->
 <section id="section-about" style="display:none">
   <h2 class="section-title">ABOUT WEXCHS</h2>
   <div class="section-subtitle">Our Story &amp; Philosophy</div>
@@ -304,8 +250,6 @@ footer{background:rgba(0,0,0,.3);border-top:1px solid rgba(160,196,255,.1);paddi
     <div class="feature"><div class="feature-icon">🇷🇺</div><h4>Made in Russia</h4><p>Proudly designed and manufactured in Saransk with local artisans.</p></div>
   </div>
 </section>
-
-<!-- LOOKBOOK -->
 <section id="section-lookbook" style="display:none">
   <h2 class="section-title">LOOKBOOK</h2>
   <div class="section-subtitle">Collection 2026 · Behind the Scenes</div>
@@ -316,8 +260,6 @@ footer{background:rgba(0,0,0,.3);border-top:1px solid rgba(160,196,255,.1);paddi
     <div class="lookbook-item"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&q=80"><div class="lookbook-overlay"><h4>Street Style</h4><p>Aero Puffer · Signature Runner</p></div></div>
   </div>
 </section>
-
-<!-- CONTACT -->
 <section id="section-contact" style="display:none">
   <h2 class="section-title">CONTACT US</h2>
   <div class="section-subtitle">We'd love to hear from you</div>
@@ -339,8 +281,6 @@ footer{background:rgba(0,0,0,.3);border-top:1px solid rgba(160,196,255,.1);paddi
     </form>
   </div>
 </section>
-
-<!-- FAQ -->
 <section id="section-faq" style="display:none">
   <h2 class="section-title">FAQ</h2>
   <div class="section-subtitle">Frequently Asked Questions</div>
@@ -355,8 +295,6 @@ footer{background:rgba(0,0,0,.3);border-top:1px solid rgba(160,196,255,.1);paddi
     <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">Are your products limited edition?</div><div class="faq-answer"><p>Yes. Most of our drops are produced in limited quantities. Once an item sells out, it may not be restocked.</p></div></div>
   </div>
 </section>
-
-<!-- SHIPPING -->
 <section id="section-shipping" style="display:none">
   <h2 class="section-title">SHIPPING &amp; RETURNS</h2>
   <div class="section-subtitle">Everything you need to know</div>
@@ -397,8 +335,6 @@ footer{background:rgba(0,0,0,.3);border-top:1px solid rgba(160,196,255,.1);paddi
     </ol>
   </div>
 </section>
-
-<!-- CHECKOUT -->
 <section class="checkout-section" id="section-checkout" style="display:none">
   <div class="checkout-box">
     <h2 class="section-title" style="margin-bottom:35px">Checkout</h2>
@@ -470,8 +406,6 @@ footer{background:rgba(0,0,0,.3);border-top:1px solid rgba(160,196,255,.1);paddi
     </div>
   </div>
 </section>
-
-<!-- MODALS -->
 <div class="modal" id="cartModal">
   <div class="modal-content">
     <button class="modal-close" onclick="closeModal('cartModal')">✕</button>
@@ -541,8 +475,6 @@ footer{background:rgba(0,0,0,.3);border-top:1px solid rgba(160,196,255,.1);paddi
     <button class="cookies-decline" onclick="declineCookies()">Decline</button>
   </div>
 </div>
-
-<!-- FOOTER -->
 <footer>
   <div class="footer-grid">
     <div class="footer-col"><h4 style="font-size:18px;letter-spacing:3px;margin-bottom:15px" class="pixel">wexchs</h4><p>Avant-garde streetwear engineered with architectural form, tactile fabrics and visual harmony. Made in Russia.</p></div>
@@ -552,7 +484,6 @@ footer{background:rgba(0,0,0,.3);border-top:1px solid rgba(160,196,255,.1);paddi
   </div>
   <div class="footer-bottom"><p>© 2026 wexchs. All rights reserved.</p><p style="margin-top:8px"><a href="#">Privacy Policy</a> · <a href="#">Terms of Service</a> · <a href="#">Cookie Policy</a></p></div>
 </footer>
-
 <script>
 const products = [{id:1, name:'Blast T-Shirt', price:1900, img:'img/blast.png', category:'tops'}];
 let cart = [];
@@ -670,7 +601,6 @@ function removePromo(){
   renderSummary();
 }
 
-// === POCHTA WIDGETS ===
 const POCHTA_OFFICE_ID = 64274;
 const POCHTA_COURIER_ID = 64275;
 let pOfficeLoaded = false, pCourierLoaded = false, pActiveType = null;
