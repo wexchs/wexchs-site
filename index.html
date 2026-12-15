@@ -497,7 +497,7 @@ footer{margin-top:120px;padding:60px 0 30px;border-top:1px solid rgba(255,255,25
         </div>
         <div class="checkbox-group">
           <input type="checkbox" id="privacy" required>
-          <label for="privacy">I agree to the <a href="#" onclick="event.preventDefault();openLegal('privacy')">Privacy Policy</a> and <a href="#" onclick="event.preventDefault();openLegal('terms')">Terms of Service</a> *</label>
+          <label for="privacy">I agree to the <a href="#" onclick="event.preventDefault();openLegal('privacy')">Privacy Policy</a> and <a href="#" onclick="event.preventDefault();openLegal('terms')">Terms of Service</a>. I consent to the transfer of my personal data to the payment operator (YooKassa) and the delivery operator (Russian Post) solely for the purpose of fulfilling this order. *</label>
         </div>
         <button type="submit" class="checkout-submit" id="checkoutSubmitBtn">Place Order</button>
       </form>
@@ -575,7 +575,7 @@ footer{margin-top:120px;padding:60px 0 30px;border-top:1px solid rgba(255,255,25
         <div class="info-item"><div class="label">Phone</div><div class="value"><a href="tel:+79933904714">+7 (993) 390-47-14</a></div></div>
         <div class="info-item"><div class="label">Telegram</div><div class="value"><a href="https://t.me/WEXCHSTRT" target="_blank">@wexchs_support</a></div></div>
         <div class="info-item"><div class="label">Instagram</div><div class="value"><a href="https://www.instagram.com/wexchs?dmpr=MTh4dGk1a3hyOWxjbw==" target="_blank">@wexchs.official</a></div></div>
-        <div class="info-item"><div class="label">Address</div><div class="value">ul. A. Lussa 8a, Saransk, 430017</div></div>
+        <div class="info-item"><div class="label">Address</div><div class="value">ul. Volochaevskaya, d. 39, Saransk, 430017</div></div>
         <div class="info-item"><div class="label">Hours</div><div class="value">Mon-Fri: 10:00-19:00</div></div>
       </div>
       <div id="contactFormWrap">
@@ -652,7 +652,7 @@ footer{margin-top:120px;padding:60px 0 30px;border-top:1px solid rgba(255,255,25
       </div>
       <div class="footer-col"><h4>Shop</h4><ul><li><a onclick="switchTab('home')">Featured</a></li><li><a onclick="switchTab('catalog')">Catalog</a></li><li><a onclick="switchTab('cart')">Cart</a></li><li><a onclick="switchTab('wishlist')">Wishlist</a></li></ul></div>
       <div class="footer-col"><h4>Help</h4><ul><li><a onclick="switchTab('shipping')">Shipping & Returns</a></li><li><a onclick="switchTab('faq')">FAQ</a></li><li><a onclick="switchTab('contact')">Contact Us</a></li></ul></div>
-      <div class="footer-col"><h4>Contact</h4><div class="footer-contact"><strong>Email</strong><a href="mailto:wexchs@gmail.com" style="color:#8FC1FF">wexchs@gmail.com</a><strong style="margin-top:12px">Phone</strong><a href="tel:+79933904714" style="color:#8FC1FF">+7 (993) 390-47-14</a><strong style="margin-top:12px">Address</strong>ul. A. Lussa 8a, Saransk, 430017</div></div>
+      <div class="footer-col"><h4>Contact</h4><div class="footer-contact"><strong>Email</strong><a href="mailto:wexchs@gmail.com" style="color:#8FC1FF">wexchs@gmail.com</a><strong style="margin-top:12px">Phone</strong><a href="tel:+79933904714" style="color:#8FC1FF">+7 (993) 390-47-14</a><strong style="margin-top:12px">Address</strong>ul. Volochaevskaya, d. 39, Saransk, 430017</div></div>
     </div>
     <div class="footer-bottom">
       <p>© 2026 wexchs. All rights reserved.</p>
@@ -715,7 +715,135 @@ function openSearch(){document.getElementById('searchModal').classList.add('acti
 function closeSearch(){document.getElementById('searchModal').classList.remove('active');document.body.style.overflow='';document.getElementById('searchInput').value='';document.getElementById('searchResults').innerHTML='<div class="search-empty"><div class="ic">🔍</div><p>Start typing to search products</p></div>'}
 document.getElementById('searchModal').addEventListener('click',function(e){if(e.target===this)closeSearch()});
 function handleSearch(query){const resultsEl=document.getElementById('searchResults');const q=query.toLowerCase().trim();if(!q){resultsEl.innerHTML='<div class="search-empty"><div class="ic">🔍</div><p>Start typing to search products</p></div>';return}const found=products.filter(p=>p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q));if(!found.length){resultsEl.innerHTML=`<div class="search-empty"><div class="ic">😔</div><p>No products found for "${query}"</p></div>`;return}resultsEl.innerHTML=found.map(p=>`<div class="search-result-item" onclick="closeSearch();openProduct(${p.id})"><div class="search-result-img"><img src="${p.img}" alt="${p.name}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%23EAF1FB%22 width=%22100%22 height=%22100%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2212%22 fill=%22%2364748B%22>${encodeURIComponent(p.name)}</text></svg>'"></div><div class="search-result-info"><div class="search-result-name">${p.name}</div><div class="search-result-cat">${p.cat}</div></div><div class="search-result-price">${fmt(p.price)}</div></div>`).join('')}
-const legalTexts={privacy:{title:'Privacy Policy',updated:'Last updated: December 9, 2026',content:`<p>Welcome to wexchs. We are committed to protecting your personal information.</p><h4>1. Information We Collect</h4><p>We collect: name, email, phone, shipping address, postal code, city.</p><h4>2. How We Use Your Information</h4><ul><li>Process and fulfill orders</li><li>Send order confirmations</li><li>Respond to customer requests</li></ul><h4>3. Sharing Your Information</h4><p>We share data only with: Russian Post, YooKassa (payment processor).</p><h4>4. Contact Us</h4><p>Email: <a href="mailto:wexchs@gmail.com">wexchs@gmail.com</a> | Phone: <a href="tel:+79933904714">+7 (993) 390-47-14</a></p>`},terms:{title:'Terms of Service',updated:'Last updated: December 9, 2026',content:`<p>These Terms govern your use of the wexchs website.</p><h4>1. Products and Pricing</h4><ul><li>All prices in Russian Rubles (₽)</li><li>We reserve the right to modify prices</li></ul><h4>2. Orders and Payment</h4><ul><li>All orders subject to availability</li><li>We accept cards via YooKassa</li><li>Delivery cost is paid separately upon receipt</li></ul><h4>3. Shipping</h4><ul><li>Почта России (Отделение/ПВЗ): 3-10 days (delivery paid upon receipt)</li><li>Почта России (Курьер): 2-7 days (delivery paid upon receipt)</li></ul><h4>4. Returns</h4><ul><li>14 days return policy</li><li>Items must be unworn with tags</li></ul><h4>5. Contact</h4><p>Email: <a href="mailto:wexchs@gmail.com">wexchs@gmail.com</a></p>`},cookies:{title:'Cookie Policy',updated:'Last updated: December 9, 2026',content:`<p>This Cookie Policy explains how wexchs uses cookies.</p><h4>1. What Are Cookies?</h4><p>Small text files stored on your device.</p><h4>2. Types We Use</h4><ul><li>Essential: cart, session</li><li>Functional: wishlist, size preferences</li><li>Analytics: Yandex.Metrica</li></ul><h4>3. Managing Cookies</h4><p>Control through browser settings.</p><h4>4. Contact</h4><p>Email: <a href="mailto:wexchs@gmail.com">wexchs@gmail.com</a></p>`}};
+const legalTexts={privacy:{title:'Privacy Policy',updated:'Last updated: December 15, 2026',content:`<p>Настоящая Политика обработки персональных данных (далее — Политика) разработана в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных» и определяет порядок обработки персональных данных посетителей сайта <a href="https://wexchs.ru">wexchs.ru</a>.</p>
+
+<h4>1. Оператор персональных данных</h4>
+<p>Оператором персональных данных является самозанятый гражданин <strong>Руденко Михаил Александрович</strong> (ИНН 132709187636), владелец интернет-магазина wexchs (далее — Оператор).</p>
+<p>Адрес: Республика Мордовия, г. Саранск, ул. Волочаевская, д. 39.</p>
+<p>Электронная почта: <a href="mailto:wexchs@gmail.com">wexchs@gmail.com</a></p>
+<p>Телефон: <a href="tel:+79933904714">+7 (993) 390-47-14</a></p>
+
+<h4>2. Перечень обрабатываемых персональных данных</h4>
+<p>Оператор обрабатывает следующие персональные данные пользователей:</p>
+<ul>
+  <li>Фамилия, имя (при оформлении заказа);</li>
+  <li>Номер телефона;</li>
+  <li>Адрес электронной почты (e-mail);</li>
+  <li>Адрес доставки (город, улица, дом, квартира);</li>
+  <li>Почтовый индекс.</li>
+</ul>
+<p>Оператор <strong>не обрабатывает</strong> специальные категории персональных данных (биометрические, о здоровье, расовой принадлежности и т.п.), а также данные, не относящиеся к целям обработки.</p>
+
+<h4>3. Цели обработки персональных данных</h4>
+<p>Персональные данные обрабатываются в следующих целях:</p>
+<ul>
+  <li>Оформление и исполнение заказов на товары интернет-магазина wexchs;</li>
+  <li>Доставка товаров покупателям;</li>
+  <li>Приём и обработка платежей;</li>
+  <li>Информирование покупателей о статусе заказа и трек-номере отправления;</li>
+  <li>Обработка возвратов и обменов товаров;</li>
+  <li>Обратная связь по обращениям, поступившим через форму «Связаться с нами»;</li>
+  <li>Исполнение требований законодательства Российской Федерации (бухгалтерский и налоговый учёт).</li>
+</ul>
+
+<h4>4. Правовые основания обработки</h4>
+<p>Обработка персональных данных осуществляется на основании:</p>
+<ul>
+  <li>Согласия субъекта персональных данных, выражаемого путём проставления отметки в форме оформления заказа;</li>
+  <li>Необходимости исполнения договора купли-продажи, стороной которого является субъект персональных данных;</li>
+  <li>Требований законодательства Российской Федерации.</li>
+</ul>
+
+<h4>5. Передача персональных данных третьим лицам</h4>
+<p>Оператор вправе передавать персональные данные третьим лицам исключительно в целях исполнения заказа:</p>
+<ul>
+  <li><strong>ООО «НКО «ЮKassa»</strong> (ИНН 7710155415) — оператор платежей, для проведения безналичных расчётов;</li>
+  <li><strong>ФГУП «Почта России»</strong> (ИНН 7724060014) — оператор доставки, для осуществления почтовых отправлений.</li>
+</ul>
+<p>Передача данных иным третьим лицам, а также их обнародование без согласия субъекта персональных данных не осуществляется, за исключением случаев, предусмотренных законодательством Российской Федерации.</p>
+
+<h4>6. Срок обработки и хранения персональных данных</h4>
+<p>Персональные данные обрабатываются до достижения целей обработки или до отзыва согласия субъектом.</p>
+<p>Срок действия согласия — <strong>до 31 декабря 2029 года</strong>.</p>
+<p>После достижения целей обработки персональные данные уничтожаются в течение 30 (тридцати) календарных дней, за исключением случаев, когда законодательство Российской Федерации требует более длительного хранения (в том числе в целях бухгалтерского и налогового учёта — до 5 лет).</p>
+
+<h4>7. Права субъекта персональных данных</h4>
+<p>Субъект персональных данных вправе:</p>
+<ul>
+  <li>Получать сведения об обработке своих персональных данных;</li>
+  <li>Требовать уточнения, блокирования или уничтожения персональных данных в случае, если они являются неполными, устаревшими, неточными;</li>
+  <li>Отозвать согласие на обработку персональных данных, направив соответствующее уведомление Оператору на адрес электронной почты <a href="mailto:wexchs@gmail.com">wexchs@gmail.com</a>;</li>
+  <li>Обжаловать действия или бездействие Оператора в уполномоченный орган по защите прав субъектов персональных данных (Роскомнадзор) или в судебном порядке.</li>
+</ul>
+
+<h4>8. Меры защиты персональных данных</h4>
+<p>Оператор принимает необходимые и достаточные организационные и технические меры для защиты персональных данных от неправомерного или случайного доступа, уничтожения, изменения, блокирования, копирования, распространения:</p>
+<ul>
+  <li>Передача данных осуществляется по защищённому каналу связи (HTTPS/TLS);</li>
+  <li>Доступ к персональным данным имеют только уполномоченные лица Оператора;</li>
+  <li>Регулярно проводится оценка актуальности применяемых мер защиты.</li>
+</ul>
+
+<h4>9. Изменение Политики</h4>
+<p>Оператор вправе вносить изменения в настоящую Политику. Новая редакция вступает в силу с момента её размещения на сайте <a href="https://wexchs.ru">wexchs.ru</a>, если иное не предусмотрено новой редакцией.</p>
+
+<h4>10. Контактная информация</h4>
+<p>По всем вопросам, связанным с обработкой персональных данных, обращайтесь:</p>
+<p>Электронная почта: <a href="mailto:wexchs@gmail.com">wexchs@gmail.com</a><br>Телефон: <a href="tel:+79933904714">+7 (993) 390-47-14</a><br>Адрес: Республика Мордовия, г. Саранск, ул. Волочаевская, д. 39</p>`},terms:{title:'Terms of Service',updated:'Last updated: December 15, 2026',content:`<p>Настоящие Условия использования (далее — Условия) регулируют отношения между самозанятым гражданином <strong>Руденко Михаилом Александровичем</strong> (ИНН 132709187636), владельцем интернет-магазина wexchs (далее — Продавец), и пользователями сайта <a href="https://wexchs.ru">wexchs.ru</a> (далее — Покупатель).</p>
+
+<h4>1. Общие положения</h4>
+<p>Использование сайта wexchs.ru означает полное и безоговорочное согласие Покупателя с настоящими Условиями.</p>
+<p>Продавец оставляет за собой право в одностороннем порядке изменять Условия. Новая редакция вступает в силу с момента её публикации на сайте.</p>
+
+<h4>2. Товары и цены</h4>
+<ul>
+  <li>Все цены указаны в российских рублях (₽) и включают НДС (если применимо).</li>
+  <li>Продавец оставляет за собой право изменять цены без предварительного уведомления. Изменение цены не распространяется на уже оформленные и оплаченные заказы.</li>
+  <li>Товары производятся ограниченным тиражом. После окончания продаж товар может не быть восстановлен в ассортименте.</li>
+</ul>
+
+<h4>3. Оформление и оплата заказа</h4>
+<ul>
+  <li>Заказ считается оформленным с момента нажатия кнопки «Place Order» и успешной оплаты.</li>
+  <li>Оплата производится банковской картой через платёжный сервис ООО «НКО «ЮKassa» (ИНН 7710155415).</li>
+  <li>Стоимость доставки оплачивается Покупателем отдельно при получении товара (на почте или курьеру) и не включена в сумму онлайн-оплаты.</li>
+  <li>Продавец вправе отменить заказ в случае отсутствия товара, технических сбоев или подозрительной активности.</li>
+</ul>
+
+<h4>4. Доставка</h4>
+<ul>
+  <li>Доставка осуществляется ФГУП «Почта России» (ИНН 7724060014) двумя способами: отделение/ПВЗ (3–10 дней) или курьер до двери (2–7 дней).</li>
+  <li>Стоимость доставки рассчитывается автоматически на основе адреса и выбранного способа.</li>
+  <li>Ориентировочные тарифы: от 220 ₽ (Мордовия), от 380 ₽ (Москва/СПб), от 480 ₽ (другие регионы) для отделения; от 450 ₽ (Саранск), от 700 ₽ (Москва/СПб), от 850 ₽ (другие регионы) для курьера.</li>
+  <li>Трек-номер отправления направляется Покупателю на указанный e-mail в течение 24 часов после отправки.</li>
+</ul>
+
+<h4>5. Возврат и обмен</h4>
+<ul>
+  <li>Покупатель вправе вернуть товар в течение 14 календарных дней с момента получения.</li>
+  <li>Товар должен быть в оригинальном состоянии: не ношен, не стиран, с сохранёнными бирками и упаковкой.</li>
+  <li>Индивидуализированные (персонализированные) товары и товары со скидкой возврату не подлежат.</li>
+  <li>Для оформления возврата необходимо связаться с Продавцом по адресу <a href="mailto:wexchs@gmail.com">wexchs@gmail.com</a> или по телефону <a href="tel:+79933904714">+7 (993) 390-47-14</a> с указанием номера заказа.</li>
+  <li>Возврат денежных средств осуществляется в течение 10 рабочих дней после получения и проверки возвращённого товара.</li>
+</ul>
+
+<h4>6. Обработка персональных данных</h4>
+<p>Нажимая кнопку оформления заказа, Покупатель даёт согласие на обработку своих персональных данных (ФИО, телефон, e-mail, адрес доставки) в соответствии с <a href="#" onclick="event.preventDefault();openLegal('privacy')">Политикой обработки персональных данных</a>.</p>
+<p>Покупатель также соглашается на передачу персональных данных оператору платежей (ООО «НКО «ЮKassa») и оператору доставки (ФГУП «Почта России») исключительно в целях исполнения заказа.</p>
+
+<h4>7. Ограничение ответственности</h4>
+<p>Продавец не несёт ответственности за:</p>
+<ul>
+  <li>Задержки доставки, вызванные действиями оператора доставки или форс-мажорными обстоятельствами;</li>
+  <li>Невозможность получения товара по причинам, зависящим от Покупателя (неверный адрес, отсутствие по указанному адресу, отказ от получения);</li>
+  <li>Технические сбои на сайте, произошедшие не по вине Продавца.</li>
+</ul>
+
+<h4>8. Применимое право и разрешение споров</h4>
+<p>Настоящие Условия регулируются законодательством Российской Федерации. Все споры решаются путём переговоров; при недостижении согласия — в суде по месту нахождения Продавца.</p>
+
+<h4>9. Контактная информация</h4>
+<p>Электронная почта: <a href="mailto:wexchs@gmail.com">wexchs@gmail.com</a><br>Телефон: <a href="tel:+79933904714">+7 (993) 390-47-14</a><br>Адрес: Республика Мордовия, г. Саранск, ул. Волочаевская, д. 39</p>`},cookies:{title:'Cookie Policy',updated:'Last updated: December 9, 2026',content:`<p>This Cookie Policy explains how wexchs uses cookies.</p><h4>1. What Are Cookies?</h4><p>Small text files stored on your device.</p><h4>2. Types We Use</h4><ul><li>Essential: cart, session</li><li>Functional: wishlist, size preferences</li><li>Analytics: Yandex.Metrica</li></ul><h4>3. Managing Cookies</h4><p>Control through browser settings.</p><h4>4. Contact</h4><p>Email: <a href="mailto:wexchs@gmail.com">wexchs@gmail.com</a></p>`}};
 function openLegal(type){const data=legalTexts[type];if(!data)return;document.getElementById('legalContent').innerHTML=`<h3>${data.title}</h3><div class="legal-content"><div class="updated">${data.updated}</div>${data.content}</div>`;document.getElementById('legalModal').classList.add('active');document.body.style.overflow='hidden';history.replaceState(null,'','#'+type)}
 function closeLegal(){document.getElementById('legalModal').classList.remove('active');document.body.style.overflow='';if(window.location.hash.startsWith('#')){history.replaceState(null,'',window.location.pathname+window.location.search)}}
 document.getElementById('legalModal').addEventListener('click',function(e){if(e.target===this)closeLegal()});
